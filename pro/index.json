@@ -1,0 +1,17 @@
+{
+  "components/activity-feed/index.jsx": "activity-feed.js",
+  "components/agent-steps/index.jsx": "agent-steps.js",
+  "components/area-chart/index.jsx": "area-chart.js",
+  "components/chat-composer/index.jsx": "chat-composer.js",
+  "components/cta-band/index.jsx": "cta-band.js",
+  "components/data-table/index.jsx": "data-table.js",
+  "components/footer/index.jsx": "footer.js",
+  "components/invoice-list/index.jsx": "invoice-list.js",
+  "components/kanban/index.jsx": "kanban.js",
+  "components/mega-menu/index.jsx": "mega-menu.js",
+  "components/plan-switcher/index.jsx": "plan-switcher.js",
+  "components/radial-gauge/index.jsx": "radial-gauge.js",
+  "components/sidebar/index.jsx": "sidebar.js",
+  "components/stat-card/index.jsx": "stat-card.js",
+  "components/usage-billing/index.jsx": "usage-billing.js"
+}

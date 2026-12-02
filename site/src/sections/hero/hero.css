@@ -1,0 +1,59 @@
+/* The two things added to the hero on 2026-12-01 (owner): the pill over the sentence and the tools under the buttons.
+   Both are drawn in space the hero already had, so the sentence, the line under it and the buttons stay where they are. */
+
+/* One shadow for the pill and the tiles (owner, 2026-12-01: "Give em some drop shadows", "that balances on each mode").
+   The dark ground is so near black that a shadow alone can take it only a little further, so in dark mode the face is
+   also slightly lighter, with a thin light along its top edge. */
+.hero { --drop: 0 1px 2px rgb(20 20 24 / .08), 0 8px 18px -4px rgb(20 20 24 / .22); --drop-over: 0 2px 4px rgb(20 20 24 / .08), 0 14px 26px -5px rgb(20 20 24 / .3);
+  --face: var(--ts-surface); --face-over: color-mix(in oklab, var(--ts-surface) 94%, var(--ts-ink)); }
+html[data-mode="dark"] .hero { --drop: inset 0 1px 0 rgb(255 255 255 / .09), 0 1px 2px rgb(0 0 0 / .6), 0 7px 15px -2px rgb(0 0 0 / .8), 0 14px 28px -4px rgb(0 0 0 / .55);
+  --drop-over: inset 0 1px 0 rgb(255 255 255 / .12), 0 2px 4px rgb(0 0 0 / .6), 0 12px 22px -2px rgb(0 0 0 / .9), 0 20px 36px -4px rgb(0 0 0 / .6);
+  --face: color-mix(in oklab, var(--ts-surface) 93%, var(--ts-ink)); --face-over: color-mix(in oklab, var(--ts-surface) 88%, var(--ts-ink)); }
+
+/* the pill stands in the pool of light, where the ground is lighter and black shows more than under the tiles */
+html[data-mode="dark"] .fresh { --drop: inset 0 1px 0 rgb(255 255 255 / .09), 0 1px 2px rgb(0 0 0 / .5), 0 7px 15px -2px rgb(0 0 0 / .55), 0 12px 24px -4px rgb(0 0 0 / .35);
+  --drop-over: inset 0 1px 0 rgb(255 255 255 / .12), 0 2px 4px rgb(0 0 0 / .5), 0 12px 22px -2px rgb(0 0 0 / .65), 0 18px 32px -4px rgb(0 0 0 / .4); }
+
+/* ---------- the pill: what is new. No height of its own: it stands in the hero's top padding. */
+/* A thrown word passes over both, not under them. */
+.hero .say { z-index: 1; }
+.fresh { position: relative; z-index: 0; height: 0; }
+.fresh__pill { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 17px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; color: var(--ts-ink); background: var(--face); box-shadow: var(--drop), inset 0 0 0 1px var(--ts-line);
+  transition: background-color .15s ease, box-shadow .2s ease, scale 90ms cubic-bezier(.2,.8,.2,1); -webkit-tap-highlight-color: transparent; }
+.fresh__pill::after { content: ""; position: absolute; inset: -4px 0; }
+/* The light round the rim (owner, 2026-12-01: "a multicolor beam that works on both theme"): five colours along a trail
+   that ends in the brand's green, shown only in the outer 2px. Each mode has its own lightness, so every colour stands
+   off a white face and off a dark one alike. */
+.fresh__pill { --bl: .64; --bc: .2; }
+html[data-mode="dark"] .fresh__pill { --bl: .75; --bc: .17; }
+.fresh__pill::before { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--beam, 100deg), transparent 0deg 190deg, oklch(var(--bl) var(--bc) 55 / .55) 215deg, oklch(var(--bl) var(--bc) 15) 250deg, oklch(var(--bl) var(--bc) 320) 285deg, oklch(var(--bl) var(--bc) 260) 318deg, oklch(var(--bl) var(--bc) 150) 350deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.fresh__pill:hover { background: var(--face-over); box-shadow: var(--drop-over), inset 0 0 0 1px var(--ts-line); }
+.fresh__pill:active { scale: .98; }
+.fresh__ticks { display: flex; align-items: center; gap: 3px; height: 14px; }
+.fresh__ticks i { width: 2px; height: 8px; border-radius: 2px; background: var(--ts-ink); opacity: .2; transition: height .18s ease, opacity .18s ease, background-color .18s ease; }
+.fresh__ticks i[data-on] { height: 14px; opacity: 1; background: var(--site-rest); }
+.fresh__new { line-height: 20px; color: var(--ts-ink2); }
+/* as wide as its longest name, so the pill keeps one width while the names run */
+.fresh__reel { position: relative; height: 20px; overflow: hidden; font-weight: 600;
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.fresh__strip { display: flex; flex-direction: column; align-items: flex-start; will-change: transform; }
+.fresh__name { height: 20px; line-height: 20px; }
+.fresh__chip { border-radius: 999px; }
+.fresh__go { display: grid; transition: translate .25s cubic-bezier(.2,.8,.2,1); }
+.fresh__pill:hover .fresh__go { translate: 3px 0; }
+
+/* ---------- the tools: they stand on one of the hero's lines (Hero.jsx sets `top`) */
+.tools { position: absolute; z-index: 0; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.tool { display: block; position: relative; text-decoration: none; pointer-events: auto; border-radius: 999px; -webkit-tap-highlight-color: transparent; }
+/* the shadow is the tile's; the logos themselves carry none */
+.tool__ride { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--face); box-shadow: var(--drop), inset 0 0 0 1px var(--ts-line); transition: background-color .15s ease, box-shadow .2s ease; }
+.tool:hover .tool__ride { background: var(--face-over); box-shadow: var(--drop-over), inset 0 0 0 1px var(--ts-line); }
+
+@media (max-width: 760px) {
+  .fresh__pill { bottom: -1px; height: 30px; gap: 8px; padding: 0 10px 0 13px; font-size: 12.5px; }
+  .fresh__pill::after { inset: -7px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fresh__go, .fresh__pill { transition: none; } .fresh__pill:active { scale: none; } .fresh__pill:hover .fresh__go { translate: none; } }

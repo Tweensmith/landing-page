@@ -1,0 +1,80 @@
+/* The one line about Pro: the balance, and the words and the form it stands over (sections/Pro.jsx). */
+
+.pw .section__title .muted { display: block; }
+/* the section is the whole width of the page, so the shelves behind it (Hidden.jsx) and the pointer over them are too;
+   its content keeps the page's measure */
+.pw.section { position: relative; max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); --after: clamp(28px, 3.4vw, 48px);
+  padding-bottom: calc(var(--after) + 64px); margin-bottom: -64px;   /* room for the trail to fade out in; the next section starts where it did */
+  touch-action: pan-y pinch-zoom;   /* a sideways drag is the trail's; up and down still scrolls the page */
+  --hl: .62; --hc: .21; }
+:root[data-mode="dark"] .pw.section { --hl: .76; --hc: .17; }
+.pw .pwb, .pw .pwsay { position: relative; z-index: 1; }
+.pw .pwhid { position: absolute; inset: 0 0 auto; width: 100%; height: var(--pw-top, 100%); pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 90px calc(100% - 130px), transparent); mask-image: linear-gradient(transparent, #000 90px calc(100% - 130px), transparent); }
+.pw .pwhid--wash { opacity: .12; }
+:root[data-mode="dark"] .pw .pwhid--wash { opacity: .15; }
+.pw__wait { min-height: 610px; }
+
+/* the email field and its key, the same height, side by side, both fully round (owner, 2026-11-23). The kit's field
+   takes its corner from --ts-radius-md, so that variable is set for this form alone; the wider side padding keeps the
+   icon and the text off the curve. The kit's field keeps a line under its box for its own messages; what the form
+   says once an address is taken sits on that same line, so nothing moves. */
+.pwform { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: start; width: 100%; max-width: 440px; }
+.pwform .ts-field { --ts-radius-md: 999px; }
+.pwform .ts-box { padding-inline: 22px; }
+.pwform .ts-btn { min-height: 56px; padding-inline: 24px; border-radius: 999px; }
+.pwform__say { grid-column: 1 / -1; margin: -26px 0 0; padding-left: 22px; min-height: 18px; font-size: 13.5px; line-height: 18px; color: var(--ts-ink2); pointer-events: none; }
+
+@media (max-width: 640px) { .pwform { max-width: none; } }
+
+/* ---------- the balance: pieces standing on one beam, over one point, over the words */
+.pwb { --plate: var(--ts-surface); --edge: var(--ts-line); --stroke: var(--ts-ink); --faint: color-mix(in srgb, var(--ts-ink) 16%, transparent);
+  --fall: 0 1px 1px rgb(0 0 0 / .04), 0 12px 22px -12px rgb(0 0 0 / .22);
+  position: relative; height: calc(var(--stage, 330px) * var(--k, 1) + 12px); margin: -56px calc(var(--gutter) * -1) 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 84px); mask-image: linear-gradient(transparent, #000 84px);
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+:root[data-mode="dark"] .pwb { --fall: 0 1px 1px rgb(0 0 0 / .4), 0 16px 26px -10px rgb(0 0 0 / .6); }
+.pwb__in { position: absolute; left: 50%; bottom: 12px; width: 0; height: 0; transform: scale(var(--k, 1)); transform-origin: 0 0; }
+
+/* level ground: where the beam lies when everything is at rest, and what stops it */
+.pwb__ground { position: absolute; left: calc(var(--half) * -1.12); width: calc(var(--half) * 2.24); bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ts-line) 22%, var(--ts-line) 78%, transparent); }
+.pwb__pivot { position: absolute; left: -15px; bottom: 1px; width: 30px; height: 30px; border-radius: 99px; background: var(--ts-ink); transition: background-color .35s ease, box-shadow .35s ease; }
+.pwb[data-rest] .pwb__pivot { background: var(--site-rest); box-shadow: 0 0 0 6px color-mix(in srgb, var(--site-rest) 18%, transparent); }
+.pwb__beam { position: absolute; left: 0; bottom: 31px; width: 0; height: 0; will-change: transform; }
+.pwb__bar { position: absolute; left: calc(var(--half) * -1); width: calc(var(--half) * 2); top: -5px; height: 5px; border-radius: 99px; background: var(--ts-ink); outline: 1px solid transparent; z-index: 1; }
+
+.pwp { position: absolute; left: 0; bottom: 5px; will-change: transform; background: var(--plate); border-radius: var(--r, 18px);
+  box-shadow: inset 0 0 0 1px var(--edge), var(--fall); transform-origin: 50% 100%; }
+.pwp[data-round] { --r: 999px; transform-origin: 50% 50%; }
+.pwp__hit { position: absolute; pointer-events: auto; border-radius: 18px; }
+.pwp > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pwp svg * { vector-effect: none; }
+/* what is on a piece settles after it lands: empty while it is in the air, drawn once it stands */
+.pwp [data-s] { transition: transform .75s cubic-bezier(.2, 1.35, .35, 1), opacity .4s ease, stroke-dashoffset .9s cubic-bezier(.2, .8, .2, 1), fill .3s ease; transition-delay: calc(var(--i, 0) * 22ms); }
+.pwp[data-up] [data-s] { transition-duration: .16s; transition-delay: 0s; transition-timing-function: ease; }
+.pwp[data-up] [data-s="draw"] { stroke-dashoffset: 1; }
+.pwp[data-up] [data-s="pop"] { transform: scale(0); }
+.pwp[data-up] [data-s="grow"] { transform: scaleY(.16); }
+.pwp[data-up] [data-s="slide"] { transform: translateX(calc(var(--by) * 1px)); }
+.pwp[data-up] [data-s="roll"] { transform: translateY(calc(var(--by) * 1px)); }
+.pwp [data-s="pop"], .pwp [data-s="grow"] { transform-box: fill-box; transform-origin: 50% 50%; }
+.pwp [data-s="grow"][data-foot] { transform-origin: 50% 100%; }
+
+.pwsay { display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 2.6vw, 34px); margin-top: clamp(34px, 4.4vw, 60px); text-align: center; }
+/* the word Pro, a tag on a pin (Tag.jsx). Dark in both modes; the hues are the beam's. --run moves them with its angle */
+.pwsay .section__title .muted { margin-top: .2em; }
+.pwtag { display: inline-block; position: relative; top: -.09em; vertical-align: baseline; margin: -.12em .06em -.12em .1em; cursor: default; -webkit-user-select: none; user-select: none; }
+.pwtag__in { --hue: linear-gradient(100deg, oklch(.8 .15 55), oklch(.74 .18 15), oklch(.74 .19 320), oklch(.74 .16 260), oklch(.8 .17 150), oklch(.8 .15 55));
+  position: relative; display: inline-flex; align-items: center; gap: .2em; height: 1.16em; padding: 0 .36em 0 .24em; border-radius: .34em .58em .58em .34em; transform-origin: .46em 50%; will-change: transform;
+  background: #0b0b0d; box-shadow: 0 1px 1px rgb(0 0 0 / .12), 0 .28em .5em -.2em rgb(0 0 0 / .45); }
+.pwtag__in::before { content: ""; position: absolute; inset: 0; padding: .05em; border-radius: inherit; background: var(--hue) calc(30% + var(--run, 0%)) 0 / 240% 100%; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pwtag__pin { width: .28em; height: .28em; margin-inline: .06em .02em; border-radius: 99px; background: #f5f5f7; transition: background-color .3s ease, box-shadow .3s ease; }
+.pwtag__in[data-rest] .pwtag__pin { background: var(--site-rest); box-shadow: 0 0 0 .07em color-mix(in srgb, var(--site-rest) 26%, transparent); }
+.pwtag__word { line-height: 1; padding: .04em .04em .1em 0; margin-bottom: -.02em; background: var(--hue) calc(30% + var(--run, 0%)) 0 / 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .pwtag__pin { transition: none; } }
+@media (forced-colors: active) { .pwtag__word { color: CanvasText; background: none; } }
+.pwsay .pwform { text-align: left; }
+
+@media (prefers-reduced-motion: reduce) { .pwp [data-s], .pwb__pivot { transition: none; } }

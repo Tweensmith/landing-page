@@ -1,0 +1,95 @@
+# Tweensmith
+
+> Motion-first React components, free and open source. Each one publishes its props, states, presets and tested ranges as data, and a local MCP server hands that data to your coding agent.
+
+These are the docs of the free web components, version 0.1.0: 56 components in 6 categories. Every page is plain Markdown at the address listed. The same data is served by the local MCP server (`list_categories`, `list_components`, `search_components`, `get_component`, `get_preview`, `get_recipe`, `get_design_tokens`, `get_guidelines`). For a component's props, states, presets and keys, read its page below (21 KB at most) or call `get_component` with `detail: "reference"` (26 KB at most); the full reply carries the source and runs from 59 to 251 KB. Expo app patterns are a preview and are not documented here.
+
+## Start
+
+- [Introduction](https://tweensmith.com/docs/start/introduction.md): What Tweensmith is, who it is for, what is free, the licence, how owned source stays current, and answers to common questions.
+- [Components](https://tweensmith.com/docs/components.md): Every free component, by category.
+- [Install](https://tweensmith.com/docs/start/install.md): What a project needs, and the ways to get a component's files into it.
+- [Theme](https://tweensmith.com/docs/start/theme.md): The Theme wrapper and its props, a whole page, the presets, light and dark, button shape and locale.
+- [First component](https://tweensmith.com/docs/start/first-component.md): Button from import to a tuned, themed result, and how the same steps apply to every component.
+
+## Foundations
+
+- [Motion](https://tweensmith.com/docs/foundations/motion.md): The named springs with their values and how each comes to rest, the eases and durations, the rules for using them and reduced motion.
+- [Colour](https://tweensmith.com/docs/foundations/colour.md): Every colour role with its value in light and dark, for every preset, the data colours, and the contrast each text colour holds.
+- [Dark mode](https://tweensmith.com/docs/foundations/dark-mode.md): How light and dark are set, what changes between them, following the reader's system, a Next.js page that is right from its first paint, and one section in the other mode.
+- [Type, space and radius](https://tweensmith.com/docs/foundations/tokens.md): The two type families and the steps for text you write, the spacing steps, and the corner sizes each preset sets.
+- [Accessibility](https://tweensmith.com/docs/foundations/accessibility.md): What every component holds to for keyboard, focus, touch and screen readers, and what each page records.
+- [Customising](https://tweensmith.com/docs/foundations/customising.md): The five places a component's look can be changed, from its props to its source, and what each one costs.
+- [Composition](https://tweensmith.com/docs/foundations/composition.md): How components fit together: parts, props that take a component, forms, whole screens, and building a component of your own from the shared files.
+
+## Components
+
+- [Text](https://tweensmith.com/docs/components/text.md): Your own words on the kit's type scale, with no font size written by hand.
+- [Card](https://tweensmith.com/docs/components/card.md): The general surface: a titled card or panel for a block of anything (a settings section, an order summary, a sign-in panel, a feed).
+- [Swatch](https://tweensmith.com/docs/components/swatch.md): One colour shown as a chip, with its name and its value beside or under it.
+- [Separator](https://tweensmith.com/docs/components/separator.md): A hairline rule between two groups of content, the same weight as the kit's card edges.
+- [Liquid Tabs](https://tweensmith.com/docs/components/liquid-tabs.md): Segmented tabs whose indicator behaves like liquid: the leading edge springs ahead, the trailing edge lags, a droplet follows behind, and a goo filter fuses them.
+- [Button](https://tweensmith.com/docs/components/button.md): Themed button in primary, secondary, ghost, danger and danger-quiet variants.
+- [Button Group](https://tweensmith.com/docs/components/button-group.md): A set of actions that belong together (Save / Save and close; Reply, Forward, Archive; Previous / Next), drawn and behaving as one object that always fits where it is put.
+- [Icon Toolbar](https://tweensmith.com/docs/components/icon-toolbar.md): A row of icon buttons with tooltips and toggle states.
+- [Copy Button](https://tweensmith.com/docs/components/copy-button.md): A value (install command, API key, link) with a copy action.
+- [Field](https://tweensmith.com/docs/components/field.md): Label, hint and error for any control, wired for screen readers, plus the parts around it: Fieldset groups fields under a legend with one error and one disabled switch, Label stands alone, and ErrorSummary lists a form's problems at the top after a failed submit.
+- [Text Field](https://tweensmith.com/docs/components/text-field.md): Text input with a floating label (or a static one above the box, to match the rest of a form), validation on blur (never while typing), a gentle shake on error, a check when valid, optional leading icon and character counter.
+- [OTP Input](https://tweensmith.com/docs/components/otp-input.md): One-time code entry: auto-advance, Backspace steps back, paste fills every cell, arrows move, SMS autofill supported.
+- [Textarea](https://tweensmith.com/docs/components/textarea.md): Multi-line text input in the field family: label above the box or floating inside it, a box that grows with a spring as lines are added (up to maxRows, then scrolls), validation on blur, a gentle shake on error and an n/max counter.
+- [Password Field](https://tweensmith.com/docs/components/password-field.md): Password input with a show/hide toggle, a segmented strength meter that fills as rules are met, and a live rule checklist.
+- [Hex Field](https://tweensmith.com/docs/components/hex-field.md): A text field for one colour.
+- [Switch](https://tweensmith.com/docs/components/switch.md): On/off setting with label and description.
+- [Checkbox](https://tweensmith.com/docs/components/checkbox.md): Checkbox and CheckboxGroup on a real native checkbox: tick boxes for forms, terms agreement, multi-select filters and table row selection, with an indeterminate (mixed) state and a select-all parent.
+- [Radio Group](https://tweensmith.com/docs/components/radio-group.md): Radio buttons for one choice out of a few, all visible, each with a line of explanation, on real native radios (one Tab stop, arrow keys, required, form reset).
+- [Segmented Control](https://tweensmith.com/docs/components/segmented-control.md): Two to five short options that switch a view or a setting in place: Monthly / Yearly, List / Board / Calendar, Day / Week / Month.
+- [Mode Switch](https://tweensmith.com/docs/components/mode-switch.md): The reader's choice of light, dark or their system's setting, drawn as a sun, a moon and a screen and never as words.
+- [Select](https://tweensmith.com/docs/components/select.md): Dropdown select field for picking one value, or several, from a list of options: a country, a role, a time zone, a status.
+- [Swatch Group](https://tweensmith.com/docs/components/swatch-group.md): A handful of colours to choose one from: a label colour, an accent, a tag.
+- [Combobox](https://tweensmith.com/docs/components/combobox.md): Searchable dropdown field: type to filter a long list and pick from it, or type free text with suggestions (autocomplete).
+- [Choice Cards](https://tweensmith.com/docs/components/choice-cards.md): Radio cards (pick one) or checkbox cards (pick many) on native inputs, so keyboard, screen readers and forms behave natively.
+- [Stepper](https://tweensmith.com/docs/components/stepper.md): Increment/decrement with odometer digits.
+- [Rating](https://tweensmith.com/docs/components/rating.md): Stars that fill to the pointer in half steps; click commits, leaving reverts.
+- [Slider](https://tweensmith.com/docs/components/slider.md): One thumb on a track for one value: a volume, a brightness, a zoom level, a balance around a middle.
+- [Range Slider](https://tweensmith.com/docs/components/range-slider.md): Dual-thumb range with a histogram behind the track that lights up inside the selected range, so people see how much their filter keeps.
+- [Tag Input](https://tweensmith.com/docs/components/tag-input.md): Chips input with suggestions, paste-to-split, a max count, and two-step Backspace removal.
+- [Date Picker](https://tweensmith.com/docs/components/date-picker.md): Single-date or range calendar with one or two months.
+- [Date Field](https://tweensmith.com/docs/components/date-field.md): A date someone types, part by part, in the order their language writes it, with the calendar one press away for a date they need to find.
+- [Toast Stack](https://tweensmith.com/docs/components/toast-stack.md): Render once, call toast() from anywhere.
+- [Alert Banner](https://tweensmith.com/docs/components/alert-banner.md): Inline message with a tone, an action pair and dismiss.
+- [Progress](https://tweensmith.com/docs/components/progress.md): Linear bar, ring or segmented steps, determinate or indeterminate.
+- [Skeleton](https://tweensmith.com/docs/components/skeleton.md): Placeholder drawn in the shape of the content it stands in for: whole blocks (card, list, article) or primitives (text lines, circle, rect) you compose into your own row.
+- [Empty State](https://tweensmith.com/docs/components/empty-state.md): Generated illustration, one sentence of why, and one clear next action.
+- [Badge Counter](https://tweensmith.com/docs/components/badge-counter.md): A count bubble (or a dot) on your own element: wrap an icon, avatar or tab and it sits on its corner.
+- [Badge](https://tweensmith.com/docs/components/badge.md): A short status label or tag on a row, a card or a heading: Paid, Draft, Beta, 3 new.
+- [Kbd](https://tweensmith.com/docs/components/kbd.md): A keyboard shortcut shown in text, a menu, a tooltip or a button: one key, a combination or a sequence, written once and right for the reader.
+- [Loader](https://tweensmith.com/docs/components/loader.md): Five pure-CSS loaders with their own personalities: orbit for thinking, pulse for listening, bars for audio and data, dots for typing, ring for generic waits.
+- [Modal](https://tweensmith.com/docs/components/modal.md): Dialog that grows out of the button that opened it and shrinks back on close, over a dimmed, blurred background.
+- [Drawer](https://tweensmith.com/docs/components/drawer.md): Side sheet or bottom sheet you can throw closed: release decides by distance and velocity, the bottom sheet snaps between half and full, and the backdrop fades with the drag.
+- [Dropdown Menu](https://tweensmith.com/docs/components/dropdown-menu.md): Action menu with nested submenus, checkbox items and typeahead.
+- [Popover](https://tweensmith.com/docs/components/popover.md): Small non-modal panel anchored to your own trigger.
+- [Tooltip](https://tweensmith.com/docs/components/tooltip.md): A short hover or focus hint for an icon button, a truncated label or a keyboard shortcut, drawn as a small ink bubble with an arrow and optional keycaps.
+- [Tabs](https://tweensmith.com/docs/components/tabs.md): Everyday tabs for sections of one page or panel that share a place: Overview / Activity / Files / Settings, Details / Reviews.
+- [Page Header](https://tweensmith.com/docs/components/page-header.md): The top of a page inside an app: breadcrumbs or a back link, the page's title with a badge or two, one line of context, the page's actions and tabs under it.
+- [Breadcrumbs](https://tweensmith.com/docs/components/breadcrumbs.md): A location trail that truncates by meaning.
+- [Pagination](https://tweensmith.com/docs/components/pagination.md): Page numbers with gaps that stay readable.
+- [Section Nav](https://tweensmith.com/docs/components/section-nav.md): The list of a long page's sections that shows where the reader is and takes them to any of them: a settings page, a docs page, a long form.
+- [List](https://tweensmith.com/docs/components/list.md): The plain list an app is made of: rows with a leading mark, a title, a line under it and something at the end, and its sibling, the description list of term and value pairs (an account's details, an order summary).
+- [Number Ticker](https://tweensmith.com/docs/components/number-ticker.md): Animated number whose digits are physical wheels: pass `value` and each column springs on an endless 0–9 reel keyed by place value.
+- [Avatar](https://tweensmith.com/docs/components/avatar.md): One person or team: their profile picture when there is one, otherwise initials on a tint that is always the same for the same name (the identity colours, the same hash Avatar Group uses).
+- [Avatar Group](https://tweensmith.com/docs/components/avatar-group.md): An overlapping avatar stack of your people with a "+N" overflow chip.
+- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion.md): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+- [Carousel](https://tweensmith.com/docs/components/carousel.md): Flat slides in a row that you drag, flick, swipe sideways on a trackpad or step through with arrows, dots and keys.
+
+## Recipes
+
+- [Sign in, whole flow on one screen](https://tweensmith.com/docs/recipes/sign-in.md): A two-half sign-in screen that carries the whole flow as states of one page: email and password, an emailed code instead of a password, the authenticator step, wrong password and locked out, a slow request with a way to stop it, and the hand-off to a password reset.
+
+## For agents
+
+- [Brief](https://tweensmith.com/docs/agents.md): The agent kit: the MCP server, llms.txt, AGENTS.md, the guidelines and the skill, and how to prompt for a recipe.
+- [MCP server](https://tweensmith.com/docs/agents/mcp.md): How to connect the local MCP server, its tools with their arguments, and the order an agent should call them in.
+
+## Optional
+
+- [Changelog](https://tweensmith.com/docs/changelog.md): Every change to every component, by version.

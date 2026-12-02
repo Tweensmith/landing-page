@@ -1,0 +1,33 @@
+{
+  "kinds": [
+    {
+      "id": "components",
+      "categories": [
+        {
+          "id": "actions",
+          "name": "Actions"
+        },
+        {
+          "id": "forms",
+          "name": "Forms"
+        },
+        {
+          "id": "feedback",
+          "name": "Feedback"
+        },
+        {
+          "id": "overlays",
+          "name": "Overlays"
+        },
+        {
+          "id": "navigation",
+          "name": "Navigation"
+        },
+        {
+          "id": "display",
+          "name": "Display"
+        }
+      ]
+    }
+  ]
+}

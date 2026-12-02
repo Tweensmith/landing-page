@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  The not-found page. Cloudflare Pages serves it, with status 404, for any address that has no file: on the landing
+  page's own project, and on tweensmith.com for everything outside /docs (cloudflare-plan.md). It is the template;
+  the build fills in the marked places and writes dist/404.html (vite.config.js, notFoundPage).
+
+  It is plain HTML and CSS on purpose, with every picture inlined: it is served at any depth (/r/anything.json), so it
+  can lean on no relative address and no script bundle. The one script is the landing page's own mode picker,
+  copied in by the build, so a visitor who chose light or dark on the page sees the same here.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Not found · Tweensmith</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- @mode-script -->
+    <!-- @icon -->
+    <style>
+      :root { --bg: #1a1a1c; --ink: #f5f5f7; --muted: #7f7f80; --accent: #fff; --accent-ink: #1a1a1c; --focus: #fff; }
+      html[data-mode="light"] { --bg: #e9e9ea; --ink: #1a1a1c; --muted: #83848a; --accent: #1a1a1c; --accent-ink: #fff; --focus: #1a1a1c; }
+      html { background: var(--bg); color: var(--ink); }
+      body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+        font-family: -apple-system, "system-ui", "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased; }
+      a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+      main { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+      .top { padding: 22px clamp(16px, 4vw, 44px); }
+      .top a { display: inline-flex; color: var(--ink); border-radius: 8px; }
+      .top svg { display: block; height: 26px; width: auto; }
+
+      /* The brand's outline logo with its rings, the same picture as under the landing page's closing band. It is the
+         brand's own animated file and plays by itself; under reduced motion it rests (the file does that). The box
+         crops the rings at its edges; the mark stays whole and nothing is drawn over it. */
+      .rings { position: relative; flex: 1 1 auto; min-height: 260px; max-height: 460px; overflow: hidden;
+        -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+                mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+      .rings img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .rings .on-light { display: none; }
+      html[data-mode="light"] .rings .on-dark { display: none; }
+      html[data-mode="light"] .rings .on-light { display: block; }
+
+      .say { padding: 8px clamp(16px, 4vw, 44px) clamp(56px, 9vh, 96px); text-align: center; }
+      h1 { margin: 0 auto; max-width: 22ch; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -.036em;
+        word-spacing: .07em; font-weight: 650; text-wrap: balance; }
+      h1 span { color: var(--muted); }
+      @media (min-width: 720px) { h1 span { display: block; } }
+      .key { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 32px; padding: 0 22px;
+        border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600;
+        letter-spacing: -.01em; text-decoration: none; transition: scale .15s cubic-bezier(.2, .8, .2, 1); }
+      .key:hover { background: color-mix(in oklab, var(--accent) 88%, var(--accent-ink)); }
+      .key:active { scale: .97; }
+    </style>
+  </head>
+  <body>
+    <header class="top"><a href="/" aria-label="Tweensmith, home"><!-- @lockup --></a></header>
+    <main>
+      <div class="rings" aria-hidden="true">
+        <img class="on-dark" alt="" src="<!-- @rings-dark -->" />
+        <img class="on-light" alt="" src="<!-- @rings-light -->" />
+      </div>
+      <div class="say">
+        <h1>Nothing at this address. <span>Everything else comes to rest.</span></h1>
+        <a class="key" href="/">Back to Tweensmith</a>
+      </div>
+    </main>
+  </body>
+</html>

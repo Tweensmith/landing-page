@@ -17,7 +17,7 @@ const CSS = `
 .ts-nt__slot{display:inline-block;overflow:clip;vertical-align:baseline}
 .ts-nt__d{position:relative;-webkit-mask-image:linear-gradient(transparent,black 9%,black 91%,transparent);mask-image:linear-gradient(transparent,black 9%,black 91%,transparent)}
 .ts-nt__sz{display:inline-block;visibility:hidden;height:1.12em;line-height:1.12em}
-.ts-nt__strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.ts-nt__strip{position:absolute;left:0;right:0;top:0}
 .ts-nt__strip>span{display:block;height:1.12em;line-height:1.12em;text-align:center}
 .ts-nt__rt{position:relative;display:inline-grid;overflow:clip;vertical-align:baseline}
 .ts-nt__rti{grid-area:1/1;white-space:pre}
@@ -288,13 +288,18 @@ function Reel({ target, initial, lead, delay, stiffness, damping, blur, ctx }) {
     const vel = moving && S.vt != null && performance.now() - S.vt < 100 ? S.vel : 0;
     S.anim?.stop();
     S.aim = want;
+    // the strip gets its own layer only while it turns: a page of resting tickers keeps no layers it does not use
+    if (strip.current) strip.current.style.willChange = "transform";
     S.anim = animate(pos, want, {
       type: "spring", stiffness, damping, velocity: vel, restDelta: 0.002, restSpeed: 0.05, delay: moving ? 0 : delay / 1000,
-      onComplete: () => { S.anim = null; paint(pos.get(), true); },
+      onComplete: () => { S.anim = null; paint(pos.get(), true); if (strip.current) strip.current.style.willChange = ""; },
     });
     return undefined;
   }, [target, isPresent]);
-  useEffect(() => () => st.current.anim?.stop(), []);
+  // A wheel stopped here is no longer turning, and has not had its first run: React's StrictMode runs every effect,
+  // its cleanup and the effect again in development, and a wheel left marked as turning was never started again (a new
+  // leading digit stayed blank until the next change)
+  useEffect(() => () => { const S = st.current; S.anim?.stop(); S.anim = null; S.runs = 0; if (strip.current) strip.current.style.willChange = ""; }, []);
 
   return (
     <>

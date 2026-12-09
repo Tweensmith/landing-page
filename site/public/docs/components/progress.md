@@ -101,6 +101,8 @@ A role="progressbar" named by `label` (or an aria-label you pass), with aria-val
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-28), changed: The root carries data-loading while indeterminate and data-success when complete, its promised names are listed in a styling field, and its words ("Step 2 of 5", "Working", "Complete") come from a new `labels` prop or a Phrasebook.
 - 0.1.0 (2026-11-28), fixed: In a right-to-left page the bar and the steps fill from the right, and the indeterminate band drifts from right to left.
 - 0.1.0 (2026-11-25), changed: Font sizes are whole pixels now: each half-pixel size went up to the next pixel.

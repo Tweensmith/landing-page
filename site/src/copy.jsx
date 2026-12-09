@@ -53,6 +53,18 @@ export const sections = {
     // The number is counted from the kit's files when the page is built, so it is passed in, not written here.
     title: (n) => [`${n} free components.`, "Open source, and yours to keep."],
   },
+  brief: {
+    // Mine, not approved copy. True of what the band shows: the agent asks the kit's server before it writes, and
+    // the parts it gets are finished components. It says nothing about what an agent can do without the kit.
+    title: ["Your agent reads the kit first.", "Then it builds from finished parts."],
+    jobs: "A job for the agent",
+    // the job tabs; the job itself, in the builder's words, is in src/data/mcp-session.json
+    short: { plan: "Choose a plan", tags: "Add skill tags", upload: "Show an upload", rating: "Rate a recipe" },
+    session: (ask) => `The agent's calls to the Tweensmith MCP server for: ${ask}`,
+    app: "The screen it builds",
+    connect: "Connect your agent",
+    setUp: (name) => `Set it up in ${name}`,
+  },
   get: {
     // Mine, not approved copy. Both halves are true of the plan: one command per component, and what it adds is
     // the component's source in your project (src/links.js, `install.what`).
@@ -123,8 +135,11 @@ export const faq = (c) => [
     a: `${c.freeWeb} web components, released as open source under the MIT licence. Every one of them runs on this page, in the row above.`,
   },
   {
-    id: "install", cat: "release", when: "notyet", q: "Can I install it today?",
-    a: links.docs.live
+    // Mine, not approved copy, for the release (10 December 2026): the command is the one in src/links.js.
+    id: "install", cat: "release", when: links.install.live ? "now" : "notyet", q: "Can I install it today?",
+    a: links.install.live
+      ? "Yes. One command adds a component's source to your project, and the docs page for each component has it. The source is also on GitHub."
+      : links.docs.live
       ? "Not yet. The repository is not public, and the install command is published with it. The docs are open now."
       : "Not yet. The repository is not public, and the install command and the docs are published with it. This page goes live when they do.",
   },

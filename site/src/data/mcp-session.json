@@ -1,0 +1,316 @@
+{
+  "capturedAt": "2026-12-02",
+  "server": "tweensmith/mcp/server.mjs (stdio)",
+  "tools": [
+    "list_categories",
+    "list_components",
+    "search_components",
+    "get_component",
+    "get_preview",
+    "get_recipe",
+    "get_design_tokens",
+    "get_guidelines"
+  ],
+  "jobs": [
+    {
+      "id": "plan",
+      "ask": "Let people choose a plan.",
+      "steps": [
+        {
+          "tool": "search_components",
+          "args": {
+            "query": "let people choose a plan",
+            "tier": "free"
+          },
+          "reply": {
+            "matches": 5,
+            "top": [
+              {
+                "slug": "choice-cards",
+                "name": "Choice Cards",
+                "tier": "free"
+              },
+              {
+                "slug": "liquid-tabs",
+                "name": "Liquid Tabs",
+                "tier": "free"
+              },
+              {
+                "slug": "radio-group",
+                "name": "Radio Group",
+                "tier": "free"
+              }
+            ]
+          },
+          "kb": 13
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "choice-cards",
+            "detail": "reference"
+          },
+          "reply": {
+            "slug": "choice-cards",
+            "name": "Choice Cards",
+            "tier": "free",
+            "props": 24,
+            "states": [
+              "default",
+              "hover",
+              "focus",
+              "selected",
+              "disabled"
+            ],
+            "presets": [
+              "Interests",
+              "Stacked"
+            ],
+            "kb": 10
+          },
+          "kb": 10
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "choice-cards"
+          },
+          "reply": {
+            "files": [
+              "_shared/field.jsx",
+              "_shared/icons.jsx",
+              "_shared/theme.jsx",
+              "_shared/themes.js",
+              "choice-cards/index.jsx"
+            ]
+          },
+          "kb": 90
+        }
+      ]
+    },
+    {
+      "id": "tags",
+      "ask": "Add tags for skills.",
+      "steps": [
+        {
+          "tool": "search_components",
+          "args": {
+            "query": "add tags for skills",
+            "tier": "free"
+          },
+          "reply": {
+            "matches": 5,
+            "top": [
+              {
+                "slug": "tag-input",
+                "name": "Tag Input",
+                "tier": "free"
+              },
+              {
+                "slug": "password-field",
+                "name": "Password Field",
+                "tier": "free"
+              },
+              {
+                "slug": "combobox",
+                "name": "Combobox",
+                "tier": "free"
+              }
+            ]
+          },
+          "kb": 17
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "tag-input",
+            "detail": "reference"
+          },
+          "reply": {
+            "slug": "tag-input",
+            "name": "Tag Input",
+            "tier": "free",
+            "props": 31,
+            "states": [
+              "default",
+              "hover",
+              "focus",
+              "open",
+              "error",
+              "disabled"
+            ],
+            "presets": [
+              "From list only",
+              "Unlimited"
+            ],
+            "kb": 12
+          },
+          "kb": 12
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "tag-input"
+          },
+          "reply": {
+            "files": [
+              "_shared/field.jsx",
+              "_shared/icons.jsx",
+              "_shared/overlay.jsx",
+              "_shared/theme.jsx",
+              "_shared/themes.js",
+              "tag-input/index.jsx"
+            ]
+          },
+          "kb": 124
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "ask": "Show how far an upload has got.",
+      "steps": [
+        {
+          "tool": "search_components",
+          "args": {
+            "query": "show how far an upload has got",
+            "tier": "free"
+          },
+          "reply": {
+            "matches": 2,
+            "top": [
+              {
+                "slug": "progress",
+                "name": "Progress",
+                "tier": "free"
+              },
+              {
+                "slug": "progress-native",
+                "name": "Progress",
+                "tier": "free"
+              }
+            ]
+          },
+          "kb": 4
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "progress",
+            "detail": "reference"
+          },
+          "reply": {
+            "slug": "progress",
+            "name": "Progress",
+            "tier": "free",
+            "props": 31,
+            "states": [
+              "default",
+              "loading",
+              "success"
+            ],
+            "presets": [
+              "Ring",
+              "Steps",
+              "Indeterminate",
+              "Live"
+            ],
+            "kb": 10
+          },
+          "kb": 10
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "progress"
+          },
+          "reply": {
+            "files": [
+              "_shared/icons.jsx",
+              "_shared/rolling-number.jsx",
+              "_shared/theme.jsx",
+              "_shared/themes.js",
+              "progress/index.jsx"
+            ]
+          },
+          "kb": 82
+        }
+      ]
+    },
+    {
+      "id": "rating",
+      "ask": "Star rating for a recipe.",
+      "steps": [
+        {
+          "tool": "search_components",
+          "args": {
+            "query": "star rating for a recipe",
+            "tier": "free"
+          },
+          "reply": {
+            "matches": 3,
+            "top": [
+              {
+                "slug": "rating",
+                "name": "Rating",
+                "tier": "free"
+              },
+              {
+                "slug": "slider",
+                "name": "Slider",
+                "tier": "free"
+              },
+              {
+                "slug": "slider-native",
+                "name": "Slider",
+                "tier": "free"
+              }
+            ]
+          },
+          "kb": 9
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "rating",
+            "detail": "reference"
+          },
+          "reply": {
+            "slug": "rating",
+            "name": "Rating",
+            "tier": "free",
+            "props": 28,
+            "states": [
+              "default",
+              "hover",
+              "focus",
+              "disabled"
+            ],
+            "presets": [
+              "Average",
+              "Compact"
+            ],
+            "kb": 9
+          },
+          "kb": 9
+        },
+        {
+          "tool": "get_component",
+          "args": {
+            "slug": "rating"
+          },
+          "reply": {
+            "files": [
+              "_shared/field.jsx",
+              "_shared/icons.jsx",
+              "_shared/theme.jsx",
+              "_shared/themes.js",
+              "rating/index.jsx"
+            ]
+          },
+          "kb": 87
+        }
+      ]
+    }
+  ]
+}

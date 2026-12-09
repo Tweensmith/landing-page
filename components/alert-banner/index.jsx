@@ -55,7 +55,7 @@ const TONES = {
 };
 const COPY = {
   info: ["A new version is ready", "Reload to get offline editing and faster exports."],
-  success: ["Domain connected", "studio.com now points at your site. SSL is live."],
+  success: ["Domain connected", "studio.example now points at your site. SSL is live."],
   warning: ["You've used 92% of your storage", "Uploads pause at 100%. Free up space or upgrade."],
   danger: ["Your last payment failed", "We'll retry in 3 days. Update your card to avoid losing access."],
 };

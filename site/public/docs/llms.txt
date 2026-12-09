@@ -2,7 +2,7 @@
 
 > Motion-first React components, free and open source. Each one publishes its props, states, presets and tested ranges as data, and a local MCP server hands that data to your coding agent.
 
-These are the docs of the free web components, version 0.1.0: 56 components in 6 categories. Every page is plain Markdown at the address listed. The same data is served by the local MCP server (`list_categories`, `list_components`, `search_components`, `get_component`, `get_preview`, `get_recipe`, `get_design_tokens`, `get_guidelines`). For a component's props, states, presets and keys, read its page below (21 KB at most) or call `get_component` with `detail: "reference"` (26 KB at most); the full reply carries the source and runs from 59 to 251 KB. Expo app patterns are a preview and are not documented here.
+These are the docs of the free web components, version 0.1.0: 56 components in 6 categories. Every page is plain Markdown at the address listed. The same data is served by the local MCP server (`list_categories`, `list_components`, `search_components`, `get_component`, `get_preview`, `get_recipe`, `get_design_tokens`, `get_guidelines`). For a component's props, states, presets and keys, read its page below (21 KB at most) or call `get_component` with `detail: "reference"` (26 KB at most); the full reply carries the source and runs from 59 to 252 KB. Expo app patterns are a preview and are not documented here.
 
 ## Start
 
@@ -78,7 +78,7 @@ These are the docs of the free web components, version 0.1.0: 56 components in 6
 - [Number Ticker](https://tweensmith.com/docs/components/number-ticker.md): Animated number whose digits are physical wheels: pass `value` and each column springs on an endless 0–9 reel keyed by place value.
 - [Avatar](https://tweensmith.com/docs/components/avatar.md): One person or team: their profile picture when there is one, otherwise initials on a tint that is always the same for the same name (the identity colours, the same hash Avatar Group uses).
 - [Avatar Group](https://tweensmith.com/docs/components/avatar-group.md): An overlapping avatar stack of your people with a "+N" overflow chip.
-- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion.md): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion.md): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 - [Carousel](https://tweensmith.com/docs/components/carousel.md): Flat slides in a row that you drag, flick, swipe sideways on a trackpad or step through with arrows, dots and keys.
 
 ## Recipes

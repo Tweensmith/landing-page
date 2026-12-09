@@ -9,6 +9,10 @@ import { registerStyles, useStyles, typeVar } from "../_shared/theme.jsx";
 // tracking are the kit's own for text of that size.
 // The names without the library's prefix (--tx-*) are the component's own working values, not for callers.
 // It leaves text-align to what it sits in, so a centred section centres its text; `align` sets it.
+// The fluid steps: step i (of 16) is on once the container passes the middle of its sixteenth of 390 to 768px;
+// (width - edge) * 999 is a length past any step's height a hair after the edge, so min() and max() make a step of it.
+const FLUID_STEPS = 16;
+const FLUID_STAIRS = Array.from({ length: FLUID_STEPS }, (_, i) => `min(var(--tx-d),max(0px,(100cqi - ${390 + (378 * (i + 0.5)) / FLUID_STEPS}px) * 999))`).join(" + ");
 const CSS = `
 .ts-text{--tx-s:${typeVar("body", "size")};--tx-w:${typeVar("body", "weight")};--tx-l:${typeVar("body", "leading")};--tx-t:${typeVar("body", "tracking")};
   box-sizing:border-box;margin:0;min-width:0;font-family:var(--ts-font);font-style:normal;
@@ -38,12 +42,21 @@ const CSS = `
   background:var(--ts-text-code-fill,color-mix(in srgb,var(--ts-ink) 6%,transparent));box-shadow:inset 0 0 0 1px var(--ts-text-code-line,color-mix(in srgb,var(--ts-ink) 11%,transparent))}
 /* Fluid: between 390 and 768px of container (the screen when there is none) the size travels from the step below
    to the kind's own. Both ends are read from the variables, so a brand's sizes keep working; a floor larger than
-   the size is ignored. tan(atan2(a,b)) is a/b as a plain number, which a length divided by a length cannot give. */
+   the size is ignored. Three layers, each only where the browser takes it, so no layer can fail when computed and
+   drop the size to the inherited one: the kind's own size; then sixteen even steps made of plain lengths, for a
+   browser with container units that refuses atan2() of a container length against a pixel length; then the
+   smooth travel, where tan(atan2(a,b)) is a/b as a plain number, which a length divided by a length cannot give. */
 .ts-text[data-fluid][data-kind=hero]{--tx-min:${typeVar("display", "size")}}
 .ts-text[data-fluid][data-kind=display]{--tx-min:${typeVar("h1", "size")}}
 .ts-text[data-fluid][data-kind=h1]{--tx-min:${typeVar("h2", "size")}}
-.ts-text[data-fluid]{--tx-lo:min(var(--tx-min),var(--tx-s));--tx-f:calc(var(--tx-lo) + (var(--tx-s) - var(--tx-lo)) * clamp(0,tan(atan2(100cqi - 390px,378px)),1));
+.ts-text[data-fluid]{--tx-lo:min(var(--tx-min),var(--tx-s));--tx-f:var(--tx-s);
   font-size:calc(var(--tx-f) * var(--ts-size,1))}
+@supports (width:1cqi){
+  .ts-text[data-fluid]{--tx-d:calc((var(--tx-s) - var(--tx-lo)) / ${FLUID_STEPS});--tx-f:calc(var(--tx-lo) + ${FLUID_STAIRS})}
+}
+@supports (width:calc(1px * tan(atan2(100cqi - 390px,378px)))){
+  .ts-text[data-fluid]{--tx-f:calc(var(--tx-lo) + (var(--tx-s) - var(--tx-lo)) * clamp(0,tan(atan2(100cqi - 390px,378px)),1))}
+}
 @supports (width:round(1px,1px)){
   .ts-text[data-fluid]{font-size:calc(round(var(--tx-f),1px) * var(--ts-size,1))}
   .ts-text[data-kind=code]:not([data-block]){font-size:round(.93em,1px)}

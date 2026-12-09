@@ -182,7 +182,7 @@ const SeparatorDemo = forwardRef(function SeparatorDemo({ kind, draw, className,
       <Separator label="or" kind={kind} draw={draw} spacing={18} />
       <div className="ts-sep-demo__stack">
         <span className="ts-sep-demo__lab">Work email</span>
-        <span className="ts-sep-demo__input">you@company.com</span>
+        <span className="ts-sep-demo__input">you@company.example</span>
         <span className="ts-sep-demo__btn">Email me a sign-in link</span>
       </div>
       <Separator kind={kind} draw={draw} spacing={18} />

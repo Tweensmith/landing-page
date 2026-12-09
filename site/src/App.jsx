@@ -10,6 +10,7 @@ import { Closing } from "./sections/Closing.jsx";
 import { Questions } from "./sections/Questions.jsx";
 import { Lazy } from "./lib/Lazy.jsx";
 import { GetIt } from "./sections/GetIt.jsx";
+import { Brief } from "./sections/Brief.jsx";
 import { Pro } from "./sections/Pro.jsx";
 import { Cursor } from "./lib/Cursor.jsx";
 
@@ -47,6 +48,7 @@ export default function App() {
         <Specimens mode={mode} />
         <Lazy id="agent" minHeight={900} margin="900px 0px"><AgentData mode={mode} /></Lazy>
         <Catalogue mode={mode} order={freeByFamily} />
+        <Brief mode={mode} />
         <GetIt />
         <Pro mode={mode} />
         <Questions />

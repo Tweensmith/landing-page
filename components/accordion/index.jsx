@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, Fragment, isValidElement, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { forwardRef, Fragment, isValidElement, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, animate, frame, cancelFrame } from "motion/react";
 import { registerStyles, useStyles, useIsoLayoutEffect, useReducedMotion, usePhrases, useDir, isComposing, typeVar, flag, itemAttrs } from "../_shared/theme.jsx";
 import { Icon } from "../_shared/icons.jsx";
@@ -290,7 +290,7 @@ const CSS = `
 registerStyles("ts-accordion", CSS);
 
 /* ------------------------------------------------------------------ content
-   Tern: a travel eSIM app. The help centre a traveller opens at the gate, or on landing with no signal.
+   Northwind: a travel eSIM app. The help centre a traveller opens at the gate, or on landing with no signal.
    Inline markup in answers: **bold** and [label](href). `kw` holds extra search words that never render. */
 
 const CATS = [
@@ -321,9 +321,9 @@ const ITEMS = [
     a: [
       { p: "At home, on Wi-Fi, any time up to 30 days before you fly. Your plan's validity only starts when the eSIM first connects to a network at your destination, so installing early costs you nothing." },
       { ol: [
-        "Open Tern and tap **Install eSIM** on your plan.",
+        "Open Northwind and tap **Install eSIM** on your plan.",
         "Confirm the prompt; your phone adds it as a second line.",
-        "Name the line “Tern travel” so it's easy to find in Settings.",
+        "Name the line “Northwind travel” so it's easy to find in Settings.",
         "Leave it switched off until you land.",
       ] },
       { note: "Don't delete the eSIM after installing it. Most eSIMs can only be installed once.", label: "Heads up" },
@@ -333,7 +333,7 @@ const ITEMS = [
     id: "keep-number", cat: "start", kw: "dual sim calls sms texts whatsapp imessage two factor 2fa roaming charges",
     q: "Can I keep my own number for calls and texts?",
     a: [
-      { p: "Yes. Your phone runs both lines side by side: your usual SIM keeps your number for calls, texts and two-factor codes, while Tern carries your mobile data. WhatsApp and iMessage keep working on your normal number." },
+      { p: "Yes. Your phone runs both lines side by side: your usual SIM keeps your number for calls, texts and two-factor codes, while Northwind carries your mobile data. WhatsApp and iMessage keep working on your normal number." },
       { p: "One setting matters: turn **data roaming off on your home line**, or your carrier may bill roaming rates for background data. On iPhone: Settings → Mobile Service → your home line → Data Roaming." },
     ],
   },
@@ -341,7 +341,7 @@ const ITEMS = [
     id: "how-much-data", cat: "plans", kw: "gb gigabytes usage estimate size which plan",
     q: "How much data will I actually need?",
     a: [
-      { p: "It depends on how you use your phone more than on how long you're away. Typical daily use across Tern travellers last year:" },
+      { p: "It depends on how you use your phone more than on how long you're away. Typical daily use across Northwind travellers last year:" },
       { table: { head: ["How you travel", "Per day", "10-day trip"], num: [1, 2], rows: [
         ["Maps, messaging, booking apps", "0.4 GB", "5 GB plan"],
         ["Plus social media and photo uploads", "0.9 GB", "10 GB plan"],
@@ -414,8 +414,8 @@ const ITEMS = [
     a: [
       { p: "Nine times out of ten it's one of these, in this order:" },
       { ol: [
-        "Check the Tern line is switched on and chosen for mobile data.",
-        "Turn on **Data Roaming for the Tern line**. It's required, and free: on a Tern plan you're never billed for roaming.",
+        "Check the Northwind line is switched on and chosen for mobile data.",
+        "Turn on **Data Roaming for the Northwind line**. It's required, and free: on a Northwind plan you're never billed for roaming.",
         "Switch Airplane mode on for 10 seconds, then off.",
         "Still nothing? Pick a network by hand: Settings → Network Selection → turn off Automatic.",
       ] },
@@ -805,14 +805,14 @@ function ChatButton({ help, onChat, onContact }) {
     if (onContact || help !== DEFAULT_HELP) { onContact?.(); return; }
     if (st !== "idle") return;
     setSt("busy");
-    onChat?.("Connecting you to Tern support");
-    t.current = setTimeout(() => { setSt("open"); onChat?.("Chat open. Inès from Tern support usually replies in about 3 minutes."); }, 900);
+    onChat?.("Connecting you to Northwind support");
+    t.current = setTimeout(() => { setSt("open"); onChat?.("Chat open. Linda from Northwind support usually replies in about 3 minutes."); }, 900);
   };
   return (
     <button type="button" className="ts-faq-cta" data-st={st} onClick={go} aria-disabled={st !== "idle" ? "true" : undefined}>
       {st === "idle" && <><Icon name="message" size={16} stroke={2} />{help.cta}</>}
       {st === "busy" && <><span className="ts-faq-spin" aria-hidden />Connecting…</>}
-      {st === "open" && <><CheckDraw size={16} reduce={reduce} />Chat open · Inès is on it</>}
+      {st === "open" && <><CheckDraw size={16} reduce={reduce} />Chat open · Linda is on it</>}
     </button>
   );
 }
@@ -970,7 +970,7 @@ function initialOpen(defaultOpen, forceState, items) {
 }
 
 /**
- * Accordion: a searchable FAQ (the sample content is the help centre of Tern, a travel eSIM app). Each answer measures itself and springs open (content rising in
+ * Accordion: a searchable FAQ (the sample content is the help centre of Northwind, a travel eSIM app). Each answer measures itself and springs open (content rising in
  * just after the height starts) while the questions below glide down; the plus retracts its arm into a minus. In
  * single mode the clicked question stays under the pointer while the one above closes. Search filters live with
  * FLIP, highlights matches in questions and answers, and opens answers that matched only in their body. Topic chips
@@ -983,6 +983,11 @@ function initialOpen(defaultOpen, forceState, items) {
  * `eyebrow`, `title`, `subtitle` and `status` (each optional), `suggestions` seed the empty state, and `help` is the
  * "Still stuck?" card ({ title, text, cta, href }; null removes it) whose button calls `onContact`.
  */
+// True on a server and in the render that hydrates a server's HTML, false in a page drawn by the client alone.
+const never = () => () => {};
+const no = () => false;
+const yes = () => true;
+
 export const Accordion = forwardRef(function Accordion({
   mode = "single",
   layout = "plain",
@@ -1023,7 +1028,7 @@ export const Accordion = forwardRef(function Accordion({
   const pick = (v, sample, empty) => (v !== undefined ? v : demo ? sample : empty);
   const itemsIn = itemsProp !== undefined && !(demo && Array.isArray(itemsProp) && !itemsProp.length) ? itemsProp : demo ? ITEMS : NONE;
   const categories = pick(categoriesProp, CATS, NONE);
-  const eyebrow = pick(eyebrowProp, "Tern help centre", "");
+  const eyebrow = pick(eyebrowProp, "Northwind help centre", "");
   const title = pick(titleProp, "Questions, answered", "");
   const subtitle = pick(subtitleProp, "Installing, topping up and troubleshooting your travel eSIM, written by the team that answers the chats.", "");
   const status = pick(statusProp, DEFAULT_STATUS, null);
@@ -1036,6 +1041,10 @@ export const Accordion = forwardRef(function Accordion({
   const GroupTag = motion["h" + gLevel];
   const EmptyTag = "h" + gLevel;   // the empty state's heading sits where a group heading would
   const reduce = !!useReducedMotion();
+  // drawn by a server (or hydrating its HTML): the header, search, topics, list and help card start at rest, so the
+  // questions read before any script runs; drawn by the client after the page is up, they rise in. Held from the first
+  // render, so the parts a wide screen moves into the side column right after hydration do not rise either.
+  const atRest = useRef(useSyncExternalStore(never, no, yes)).current;
   const touch = useMedia(TOUCH);
   const root = useRef(null), searchRef = useRef(null), bar = useRef(null);
   const setRoot = useCallback((el) => { root.current = el; if (typeof ref === "function") ref(el); else if (ref) ref.current = el; }, [ref]);
@@ -1052,7 +1061,7 @@ export const Accordion = forwardRef(function Accordion({
   // the card's address is checked the way an answer's links are, before it is used: only an ordinary one is followed
   const helpTo = safeHref(help?.href);
   const canChat = !!help && (!!onContact || !!helpTo || help === DEFAULT_HELP);
-  const contact = () => { if (onContact) return onContact(); if (helpTo) location.assign(helpTo); else if (help === DEFAULT_HELP) setSaid("Opening a chat with Tern support"); };
+  const contact = () => { if (onContact) return onContact(); if (helpTo) location.assign(helpTo); else if (help === DEFAULT_HELP) setSaid("Opening a chat with Northwind support"); };
 
   const [query, setQuery] = useState(forceState === "empty" ? EMPTY_QUERY : "");
   const [cat, setCat] = useState("all");
@@ -1230,7 +1239,7 @@ export const Accordion = forwardRef(function Accordion({
   const elsewhere = activeCat !== "all" ? counts.all : 0;
   const q = query.trim();
 
-  const ent = (i) => ({ initial: { opacity: 0, y: reduce ? 0 : 12 }, animate: { opacity: 1, y: 0 }, transition: reduce ? { duration: 0.2 } : { ...ENTRANCE, delay: i * 0.06 } });
+  const ent = (i) => ({ initial: atRest ? false : { opacity: 0, y: reduce ? 0 : 12 }, animate: { opacity: 1, y: 0 }, transition: reduce ? { duration: 0.2 } : { ...ENTRANCE, delay: i * 0.06 } });
 
   const head = (eyebrow || title || subtitle || status) && (
     <motion.header className="ts-faq-head" {...ent(0)}>

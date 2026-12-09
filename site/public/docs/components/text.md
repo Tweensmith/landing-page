@@ -117,6 +117,7 @@ Read as the element it is: a heading at its level when `as` (or the kind's defau
 
 ## Changelog
 
+- 0.1.0 (2026-12-08), fixed: Fluid hero, display and h1 no longer fall to the surrounding text's size in a browser that refuses atan2() of a container length against a pixel length. Such a browser now steps, in whole pixels, from the step below at 390px of container to the kind's own at 768px, in sixteen even steps before rounding; a browser without container units takes the kind's own size. Where the smooth travel worked it is unchanged.
 - 0.1.0 (2026-11-28), changed: The type scale moved to the Theme: each kind reads --ts-type-<kind>-size, -weight, -leading and -tracking in place of --ts-text-<kind>-…, with the same values. Text's own attributes and its four variables (measure and the three for code) are listed in the record's styling field.
 - 0.1.0 (2026-11-27), added: First version of Text.
 

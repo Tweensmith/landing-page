@@ -109,6 +109,8 @@ A spinbutton named by `label` (or `aria-label`; `hideLabel` keeps the name witho
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-28), changed: The root carries data-disabled, data-readonly and data-invalid while each state is on; the record lists them in its styling field. New `labels` prop: the buttons' names ("Increase {name}", "Decrease {name}") and the value with its unit come from one English table, which `labels` or a Phrasebook on Theme can change; `incrementLabel` and `decrementLabel` still win.
 - 0.1.0 (2026-11-28), fixed: Right to left: ArrowLeft adds a step and ArrowRight takes one away (ArrowUp and ArrowDown are unchanged), and the unit keeps its gap on the reading side.
 - 0.1.0 (2026-11-25), changed: Font sizes it takes from the kit's shared parts are whole pixels now: each half-pixel size went up to the next pixel.

@@ -1,0 +1,64 @@
+/* Brief, at work: a job, the agent's calls to the kit's MCP server, the screen they build (sections/Brief.jsx). */
+
+.bf__head { margin-bottom: clamp(20px, 2.6vw, 30px); }
+.bf .section__title .muted { display: block; }
+.bf__wait { min-height: 820px; }
+
+/* the jobs: the kit's Tabs */
+.bf__jobs { margin-bottom: 16px; }
+
+/* the frame: the session and the screen, side by side, as one object */
+.bf__frame { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); height: clamp(520px, 44vw, 600px); border-radius: 26px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--ts-line), 0 30px 60px -36px rgb(20 20 40 / .35); }
+:root[data-mode="dark"] .bf__frame { box-shadow: 0 0 0 1px rgb(255 255 255 / .07), 0 30px 70px -34px rgb(0 0 0 / .8); }
+
+/* ---- the session ---- */
+.bf__session { position: relative; min-height: 0; background: color-mix(in srgb, var(--ts-bg) 78%, var(--ts-black)); color: var(--ts-ink); }
+/* the newest line sits at the bottom; older ones go up and fade under the top edge */
+.bf__log { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 22px clamp(16px, 2vw, 24px);
+  -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
+.bf__ask { align-self: flex-end; max-width: 86%; margin: 0 0 4px; padding: 11px 15px; border-radius: 18px 18px 6px 18px; font-size: 15px; line-height: 1.4; font-weight: 500;
+  background: var(--ts-surface2, var(--ts-surface)); color: var(--ts-ink); box-shadow: inset 0 0 0 1px var(--ts-line); }
+.bf__calls { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bcall { padding: 12px 14px 13px; border-radius: 16px; background: var(--ts-surface); box-shadow: inset 0 0 0 1px var(--ts-line); }
+.bcall__head { display: flex; align-items: center; gap: 9px; }
+.bcall__tool { font-size: 13.5px; font-weight: 600; color: var(--ts-ink); }
+.bcall__times { font-weight: 500; color: var(--ts-ink2); }
+.bcall__kb { margin-left: auto; font-size: 12px; color: var(--ts-ink2); }
+.bcall__dot { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: var(--ts-accent-ink); }
+.bcall__dot[data-done] { background: var(--ts-success); color: var(--ts-bg); }
+.bcall__args { margin: 4px 0 0 27px; font-size: 12.5px; line-height: 1.45; color: var(--ts-ink2); overflow-wrap: anywhere; }
+.bcall__answer { overflow: hidden; }
+.bcall__answer p { margin: 8px 0 0 27px; font-size: 14px; line-height: 1.45; color: var(--ts-ink); }
+.bcall__chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 0 27px; padding: 0; list-style: none; }
+.bcall__chips li { padding: 3px 9px 4px; border-radius: 999px; font-size: 12.5px; line-height: 1.35; background: color-mix(in srgb, var(--ts-ink) 8%, transparent); color: var(--ts-ink); }
+.bcall__chips li.mono { font-size: 11.5px; }
+
+/* ---- the screen it builds ---- */
+.bf__app { position: relative; min-height: 0; background: var(--ts-bg); color: var(--ts-ink); box-shadow: inset 1px 0 0 var(--ts-line); transition: background-color .25s ease; }
+.bf__screen { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px clamp(16px, 3vw, 40px); overflow: hidden; }
+.bapp { display: flex; flex-direction: column; gap: 14px; width: min(380px, 100%); text-align: left; font-size: 14px; }
+.bapp--card { width: min(420px, 100%); padding: 22px; border-radius: 20px; background: var(--ts-surface); box-shadow: inset 0 0 0 1px var(--ts-line); }
+.bapp__brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.bapp__copy { display: flex; flex-direction: column; gap: 3px; margin-bottom: 2px; }
+.bapp__copy b { font-size: 20px; font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
+.bapp--card .bapp__copy b { font-size: 16px; }
+.bapp__copy span { font-size: 13.5px; color: var(--ts-ink2); }
+.bapp__copy--center { align-items: center; text-align: center; }
+
+.bapp--wide { width: min(620px, 100%); }
+
+/* ---- connect your agent ---- */
+.bcon { margin-top: 14px; padding: 10px; border-radius: 22px; background: var(--ts-bg); color: var(--ts-ink); box-shadow: inset 0 0 0 1px var(--ts-line); }
+.bcon__line { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 6px 10px 2px; }
+.bcon__cmd { min-width: 0; font-size: 14px; color: var(--ts-ink); overflow-wrap: anywhere; }
+.bcon__go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 650; letter-spacing: -.015em; color: var(--ts-ink); text-decoration: none; }
+.bcon__go svg { transition: translate .2s cubic-bezier(.2, .8, .2, 1); }
+.bcon__go:hover svg { translate: 4px 0; }
+.bcon__go:focus-visible { outline: 2px solid var(--ts-focus, var(--ts-ink)); outline-offset: 4px; border-radius: 8px; }
+
+@media (max-width: 760px) {
+  .bf__frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: 330px 440px; height: auto; }
+  .bf__app { box-shadow: inset 0 1px 0 var(--ts-line); }
+  .bcon { flex-direction: column; align-items: stretch; }
+  }

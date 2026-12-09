@@ -102,7 +102,7 @@ The attributes are on the root, where your `className` lands. The root is `<div>
 | Variable | Default | What it sets |
 |---|---|---|
 | `--ts-slider-track-thickness` | 3px, 4px or 6px by size | The track's thickness |
-| `--ts-slider-track-fill` | `--ts-surface2` | The track's colour where the value has not filled it |
+| `--ts-slider-track-fill` | `--ts-ink` at 48% (40% in dark mode) | The track's colour where the value has not filled it |
 | `--ts-slider-value-fill` | `--ts-accent` (with an error: `--ts-danger`) | The filled part of the track and the ticks it has passed |
 | `--ts-slider-radius` | fully round | The track's corners |
 | `--ts-slider-thumb-size` | 18px, 22px or 26px by size (on touch 24px, 28px or 32px); its target stays 44px or more | The thumb's width and height |
@@ -142,6 +142,7 @@ One slider (role slider) named by `label`, else `aria-label`, else "Value". It s
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), accessibility: The part of the track the value has not filled is drawn in ink at 48% (40% in dark mode), as Switch's off track is, so the track stands at 3:1 or more against the page in every preset; it was the second surface, which some presets drew close to the page. `--ts-slider-track-fill` still overrides it.
 - 0.1.0 (2026-11-30), changed: The record types `step` as a number or "any", which the slider always took, and lets a `marks` list hold a null entry, which it always left out. Nothing in the component changed.
 - 0.1.0 (2026-11-30), added: First version of Slider.
 

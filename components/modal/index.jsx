@@ -17,7 +17,12 @@ const CSS = `
 .ts-modal-scrim{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--ts-bg) 62%,transparent);-webkit-backdrop-filter:blur(var(--md-blur));backdrop-filter:blur(var(--md-blur))}
 .ts-modal{position:relative;width:min(var(--md-w),100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;font-family:var(--ts-font);color:var(--ts-ink);
   background:var(--ts-surface);border-radius:calc(var(--ts-radius-lg) + 4px);box-shadow:0 0 0 1px var(--ts-line),0 40px 100px -30px color-mix(in srgb,var(--ts-bg) 70%,var(--ts-black) 30%);transform-origin:0 0;outline:none}
-.ts-modal__in{display:flex;flex-direction:column;gap:18px;padding:22px;overflow:auto}
+.ts-modal__in{display:flex;flex-direction:column;gap:18px;padding:22px;min-height:0;overflow:hidden}
+/* only what's between the title and the buttons scrolls, so a long form on a short screen keeps both in view; its
+   room on every side (given back by the margin) keeps a field's focus ring from being cut at the edge, and lets
+   content that pulls itself out to the sides (a list whose rows reach past the padding, 10px) do so without a sideways scroll */
+.ts-modal__body{display:flex;flex-direction:column;gap:18px;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:-6px -10px;padding:6px 10px}
+.ts-modal__body:empty{display:none}
 .ts-modal__head{display:flex;align-items:flex-start;gap:12px}
 .ts-modal__title{margin:0;font-size:19px;font-weight:650;letter-spacing:-0.015em}
 .ts-modal__desc{margin:4px 0 0;font-size:${typeVar("body", "size")};line-height:${typeVar("body", "leading")};color:var(--ts-ink2)}
@@ -33,10 +38,10 @@ const CSS = `
 /* phones: the scrim tracks the visual viewport, so the dialog stays centred in what's visible above the
    keyboard and clear of the notch and home indicator */
 @media (max-width:640px){
-  .ts-modal-scrim{top:var(--vv-top,0px);bottom:auto;height:var(--vv-h,100dvh);box-sizing:border-box;
+  .ts-modal-scrim{top:var(--vv-top,0px);bottom:auto;height:var(--vv-h,100dvh);box-sizing:border-box;grid-template:minmax(0,1fr)/minmax(0,1fr);
     padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
   .ts-modal{max-height:100%}
-  .ts-modal__in{padding:20px 18px 18px;overscroll-behavior:contain}
+  .ts-modal__in{padding:20px 18px 18px}
   .ts-modal__x{width:44px;height:44px;margin:-10px 0 0;margin-inline:auto -12px}
   .ts-modal .ts-input{font-size:16px}
   .ts-modal__ghost{height:44px}
@@ -331,7 +336,7 @@ export const Modal = forwardRef(function Modal({
                   </div>
                   <button type="button" className="ts-modal__x" aria-label={say("close")} disabled={isBusy && !closeWhileBusy} onClick={() => close("button")}><Icon name="x" size={16} stroke={2} /></button>
                 </div>
-                {showDemo ? <Sample /> : slot(children)}
+                <div className="ts-modal__body">{showDemo ? <Sample /> : slot(children)}</div>
                 {footer === undefined ? (
                   (cancelLabel || confirmLabel) && <div className="ts-modal__foot">
                     {cancelLabel && <button type="button" className="ts-modal__ghost" disabled={isBusy && !closeWhileBusy} onClick={() => close("button")}>{cancelLabel}</button>}

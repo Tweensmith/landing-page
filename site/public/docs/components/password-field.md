@@ -124,6 +124,7 @@ A password input named by `label`. The strength level, "Strong password" or `err
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rule already met by the value at first render has its tick written visible in a server's HTML and still while the page hydrates; a rule met later, as the person types, still ticks in.
 - 0.1.0 (2026-11-30), changed: The record types the event of `onFocus` and `onBlur` as React's own, `React.FocusEvent<HTMLInputElement>`, which is what they always received. It was typed with the browser's event. Nothing in the component changed.
 - 0.1.0 (2026-11-30), accessibility: Placeholder text is drawn in the second ink at full strength (it was 75% of it), so it stands at least 4.5 to 1 against the field in every preset and both modes.
 - 0.1.0 (2026-11-28), changed: `data-readonly` on the root while `readOnly` is on, as on the other fields.

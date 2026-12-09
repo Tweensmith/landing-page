@@ -214,6 +214,9 @@ function Stars() {
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), changed: The gallery's sample form uses the reserved `.example` ending for its address prefix (fernwork.example/) instead of a made-up domain that could be someone's real site. Only sample text changed.
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), changed: The "Create a workspace" form the gallery shows moved out of the component into a file of its own, which an install does not include. The component no longer imports Button, so installing Field no longer brings it along. With `demo` and no sample file the Field draws from its props. Field, Fieldset, Label and ErrorSummary and the gallery's sample are unchanged.
 - 0.1.0 (2026-11-30), changed: The record types the event that ErrorSummary's `onNavigate` gets as React's own, `React.MouseEvent<HTMLAnchorElement>`: the click on the error's link. It was typed with the browser's event. Nothing in the component changed.
 - 0.1.0 (2026-11-30), fixed: A control given as the child from a server component is tied to the label, the hint and the error. Next.js's development server hands such an element over in a form Field did not recognise, so the control was left without its id and aria-describedby and the label pointed at nothing. A control given from a client component behaves as before.

@@ -53,9 +53,10 @@ const AGENTS = [
 ];
 // Docs, on the docs site's own map (lists.js; the build holds it against docs/generated/site.json).
 const DOCS = DOCS_MAP.map(({ heading, links: pages }) => ({ heading, links: pages.map(({ label, path }) => ({ label, href: inDocs(path) })) }));
+// Only files the public repository holds (scripts/public-tree.mjs). The kit's ROADMAP.md is a working file and is not
+// one of them, so there is no Roadmap link.
 const REPO = [
   { label: "Contributing", href: inRepo("CONTRIBUTING.md") },
-  { label: "Roadmap", href: inRepo("ROADMAP.md") },
   { label: "Licence (MIT)", href: inRepo("LICENSE") },
   { label: "Security", href: inRepo("SECURITY.md") },
   { label: "Code of conduct", href: inRepo("CODE_OF_CONDUCT.md") },

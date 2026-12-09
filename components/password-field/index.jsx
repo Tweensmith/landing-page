@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence, useAnimationControls } from "motion/react";
 import { registerStyles, useStyles, useReducedMotion, usePhrases, flag } from "../_shared/theme.jsx";
 import { useFieldStyles, useLabelStyles, useFieldIds, useShake, useRevealErrors, FieldLabel, FieldMessage } from "../_shared/field.jsx";
@@ -85,6 +85,11 @@ const setRef = (ref, el) => { if (typeof ref === "function") ref(el); else if (r
  * are met, and a rule checklist that ticks live. Announces the strength level politely.
  * For sign-in, turn off showRules and showStrength: autocomplete then becomes "current-password".
  */
+// True on a server and in the render that hydrates a server's HTML, false in a page drawn by the client alone.
+const never = () => () => {};
+const no = () => false;
+const yes = () => true;
+
 export const PasswordField = forwardRef(function PasswordField({
   label = "Create a password",
   labelPlacement = "above",
@@ -122,6 +127,9 @@ export const PasswordField = forwardRef(function PasswordField({
   const sheetTag2 = useLabelStyles();
   const sheetTag3 = useStyles("ts-password", CSS);
   const reduce = useReducedMotion();
+  // drawn by a server (or hydrating its HTML): a rule already met is written with its tick at rest, so it reads before
+  // any script runs; a rule met later, as the person types, still ticks. Held from the first render.
+  const atRest = useRef(useSyncExternalStore(never, no, yes)).current;
   const ids = useFieldIds();
   const inputId = id || ids.input;
   const shake = useShake();
@@ -256,7 +264,7 @@ export const PasswordField = forwardRef(function PasswordField({
           {rules.map((r) => (
             <li key={r.label} className={"ts-pw__rule" + (r.met ? " is-met" : "")}>
               <span className="ts-pw__dot">
-                <AnimatePresence>
+                <AnimatePresence initial={!atRest}>
                   {r.met && (
                     <motion.span initial={reduce ? { opacity: 0 } : { scale: 0 }} animate={{ scale: 1, opacity: 1 }} exit={reduce ? { opacity: 0, transition: { duration: 0.15 } } : { scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 20 }} style={{ display: "grid" }}>
                       <Icon name="check" size={11} stroke={3} />

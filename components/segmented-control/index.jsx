@@ -40,10 +40,13 @@ const CSS = `
   -webkit-mask-image:linear-gradient(to right,transparent,black var(--fs),black calc(100% - var(--fe)),transparent);mask-image:linear-gradient(to right,transparent,black var(--fs),black calc(100% - var(--fe)),transparent)}
 .ts-segctl__scroll::-webkit-scrollbar{display:none}
 .ts-segctl__list{position:relative;display:flex;width:max-content;min-width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+/* the 3px ring between the track's edge and the segments takes presses too: the list reads a press by its x, so one
+   above, below or beside the segments goes to the segment it lines up with (or the nearest) */
+.ts-segctl__list::before{content:"";position:absolute;inset:-3px}
 .ts-segctl[data-fill=true] .ts-segctl__list{width:100%}
 .ts-segctl[data-scroll=true] .ts-segctl__list{touch-action:pan-x pan-y}
 .ts-segctl[data-scroll=true] .ts-segctl__seg[data-on=true]{touch-action:pan-y}
-.ts-segctl__thumb{position:absolute;left:0;top:0;width:0;height:100%;pointer-events:none;transform-origin:0 50%;opacity:0;will-change:transform}
+.ts-segctl__thumb{position:absolute;left:0;top:0;width:0;height:100%;pointer-events:none;transform-origin:0 50%;opacity:0}
 .ts-segctl[data-tone=neutral] .ts-segctl__thumb{filter:drop-shadow(0 1px 1.5px color-mix(in srgb,var(--ts-black) 16%,transparent)) drop-shadow(0 0 .5px color-mix(in srgb,var(--ts-black) 30%,transparent))}
 .ts-segctl__thumb>span{position:absolute;left:0;top:0;height:100%;background:var(--sc-thumb)}
 .ts-segctl__cap{border-radius:var(--sc-tr)}
@@ -67,7 +70,8 @@ const CSS = `
 .ts-segctl__count{font-size:.84em;font-variant-numeric:tabular-nums;letter-spacing:0}
 .ts-segctl__input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
 .ts-segctl .ts-field__label{align-self:flex-start}
-@media (max-width:640px),(pointer:coarse){.ts-segctl[data-size=sm],.ts-segctl[data-size=md]{--sc-h:44px}}
+@media (max-width:640px),(pointer:coarse){.ts-segctl[data-size=sm],.ts-segctl[data-size=md]{--sc-h:44px}
+  .ts-segctl:not([data-fill=true]) .ts-segctl__seg{min-width:44px}}
 @media (prefers-reduced-motion:reduce){.ts-segctl__face{transition:none}.ts-segctl__seg{transition:none}}
 .ts-segctl-demo{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:100%;min-width:0}
 `;
@@ -173,6 +177,7 @@ function Control({ options, value, defaultValue, onChange, onPreview, label, sho
   const g = useRef(null);
   const handledAt = useRef(-1e9);
   const anims = useRef([]);
+  const wcT = useRef(0);
   const [scrollable, setScrollable] = useState(false);
 
   const live = useRef({});
@@ -211,6 +216,9 @@ function Control({ options, value, defaultValue, onChange, onPreview, label, sho
     const sy = 1 - hd * 0.07 - stretch * 0.14;
     th.style.transform = `translate3d(${L}px,0,0) scaleY(${sy})`;
     th.style.opacity = String(op.get());
+    // the thumb has a layer of its own only while it moves: given back 300ms after its last frame
+    th.style.willChange = "transform";
+    clearTimeout(wcT.current); wcT.current = setTimeout(() => { if (thumb.current) thumb.current.style.willChange = ""; }, 300);
     if (capR.current) capR.current.style.transform = `translate3d(${w - h}px,0,0)`;
     if (mid.current) mid.current.style.transform = `scaleX(${(w - h) / 100})`;
     const c = (L0 + R0) / 2, o = op.get();
@@ -223,7 +231,7 @@ function Control({ options, value, defaultValue, onChange, onPreview, label, sho
   }, []);
   useEffect(() => {
     const u = [lv.on("change", paint), rv.on("change", paint), hold.on("change", paint), op.on("change", paint)];
-    return () => u.forEach((f) => f());
+    return () => { u.forEach((f) => f()); clearTimeout(wcT.current); };
   }, [paint]);
 
   const stopAll = () => { anims.current.forEach((a) => a?.stop?.()); anims.current = []; lv.stop(); rv.stop(); };

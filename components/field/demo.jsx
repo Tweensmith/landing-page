@@ -34,7 +34,7 @@ registerStyles("ts-field-demo", DEMO_CSS);
 const DEMO = {
   legend: "Workspace",
   description: "Where your team's projects and files live. You can rename it later in Settings.",
-  slug: { label: "Workspace address", hint: "Lowercase letters, numbers and dashes.", prefix: "fernwork.app/", max: 32 },
+  slug: { label: "Workspace address", hint: "Lowercase letters, numbers and dashes.", prefix: "fernwork.example/", max: 32 },
   region: {
     label: "Data region",
     hint: "Where files are stored. This can't be changed later.",

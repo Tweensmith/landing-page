@@ -25,7 +25,7 @@ A component arrives as source in your project. You can read it, fix it and ship 
 Code copied into a project has one real cost: a fix made somewhere else does not reach it by itself. This is how a Tweensmith component stays current.
 
 - **You can see what moved.** Changes are recorded by version in the [changelog](https://tweensmith.com/docs/changelog) and on the component's own page. An entry says what kind of change it is, and motion and accessibility are kinds of their own.
-- **Your agent can do the update.** Update the kit's folder, then ask your agent to call `get_component` and compare the source, and the shared files it imports, with your copy. What it changes is a diff you review.
+- **Your agent can do the update.** If you copied the files, ask it to unpack the newest `@tweensmith/mcp` and compare its shared files and the components you have with your copies, together. What it changes is a diff you review.
 - **The registry sends the current file.** Add the item again to replace the component. The shared files come as a package, `@tweensmith/runtime`, which you update like any other.
 - **Most changes never touch the file.** Props, the Theme and the variables a component reads change how it looks. If a variable is renamed, the old name goes on working. [Customising](https://tweensmith.com/docs/foundations/customising) has the places to make a change, in order.
 
@@ -169,7 +169,7 @@ A component here is a whole piece of UI: a label, a hint and an error line are p
 
 - [Card](https://tweensmith.com/docs/components/card): The general surface: a titled card or panel for a block of anything (a settings section, an order summary, a sign-in panel, a feed).
 - [Separator](https://tweensmith.com/docs/components/separator): A hairline rule between two groups of content, the same weight as the kit's card edges.
-- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 - [Carousel](https://tweensmith.com/docs/components/carousel): Flat slides in a row that you drag, flick, swipe sideways on a trackpad or step through with arrows, dots and keys.
 
 #### People
@@ -205,16 +205,16 @@ A Tweensmith component is source you own: one folder per component, and one shar
 Set up Tweensmith in this project. It is a library of React components that live in the project as source.
 
 1. Read https://tweensmith.com/docs/start/install.md and https://tweensmith.com/docs/start/theme.md.
-2. Clone https://github.com/Tweensmith/tweensmith into a folder that will stay, outside this project, and run npm install in it. Its MCP server runs from there. Tell me the path.
-3. Connect that server to the client you run in, for this user, under the name tweensmith: the command is node, with the full path to mcp/server.mjs. If it only answers after a restart, say so, and until then read guidelines.md at the top of that folder, and each component's meta.json.
-4. If your client loads skills from a folder, copy skills/tweensmith into it.
+2. Connect the Tweensmith MCP server to the client you run in, for this user, under the name tweensmith: the command is npx -y @tweensmith/mcp@latest. It needs Node 20 or newer.
+3. In a temporary folder, run npm pack @tweensmith/mcp@latest and unpack the file it makes. The folder in it, named package, holds every free component. If the server only answers after a restart, say so, and until then read guidelines.md there, and each component's meta.json.
+4. If your client loads skills from a folder, download https://tweensmith.com/docs/SKILL.md into it as tweensmith/SKILL.md. Save the file itself, not a summary of it.
 5. This project needs React 18 or 19 and motion. Install only what is missing.
-6. Copy components/_shared and components/button, with their .d.ts files, into src/components if there is a src folder, else into components. Put the folder's LICENSE in _shared. Leave the files as they are. If either name is taken there, stop and ask me.
+6. From the unpacked package, copy components/_shared and components/button, with their .d.ts files and without meta.json, into src/components if there is a src folder, else into components. Put the package's LICENSE and release.json in _shared. Leave the files as they are. If either name is taken there, stop and ask me.
 7. Put one Theme with `page` around the whole app, with the mode the app is in now, light or dark. If it follows the system, use light and tell me. In the Next.js App Router it is the body of the root layout: <Theme as="body" page>. Around it goes <MotionConfig reducedMotion="user"> from motion/react.
 8. The Theme is now the page. A new Next.js project's app/globals.css can stay as it came. In any other stylesheet, take out what would limit or paint around it: a width, border, margin or background on html, body or the root element, such as a starter's index.css has. Keep the layout by moving those rules to an element inside the Theme. Delete prefers-color-scheme rules and set color-scheme to the Theme's mode. Inside the Theme, colours become var(--ts-ink), var(--ts-ink2) and the rest; outside it those variables are not set. Leave no rule on bare elements that would reach into a component.
 9. Add one Button where I can see it and run the app. At 1440px wide, the Theme's colour reaches all four edges and all text, code and links are readable, with the system in light and in dark. If you cannot see a browser, build it and tell me you have not looked.
 
-Tell me what you changed and what I have to do myself. From here on, ask the tweensmith server for a component before you write one. To add it, copy its folder from the clone with its .d.ts file, and whatever it imports that is not here yet, then install the packages its install line names. Take the component from a snippet, not the Theme around it.
+Tell me what you changed and what I have to do myself. From here on, ask the tweensmith server for a component before you write one. To add it, unpack @tweensmith/mcp again at the version in _shared/release.json, so that all files are from one version. Copy the component's folder the same way, and whatever it imports that is not here yet, then install what is missing of the packages its install line names. Do not type its source out. If that version does not hold the component, ask me: the files here have to be updated with it. Take the component from a snippet, not the Theme around it.
 ```
 
 ## What your project needs
@@ -231,16 +231,23 @@ There are three ways. The first two give you the same files. The registry's impo
 
 ### With your coding agent
 
-Connect the [MCP server](https://tweensmith.com/docs/agents/mcp) and ask for a component by what it does. `get_component` returns its source and every file it imports, with their TypeScript declarations. They go in the folders below.
+Connect the [MCP server](https://tweensmith.com/docs/agents/mcp) and ask for a component by what it does. `get_component` returns its source and every file it imports, with their TypeScript declarations. They go in the folders below: an agent copies them out of the server's package, as under By hand.
 
 ### By hand
 
-Copy two folders from [the repository](https://github.com/Tweensmith/tweensmith), side by side, into `components`, inside `src` if the project has a `src` folder:
+Unpack the server's package in a temporary folder, or take the files from [the repository](https://github.com/Tweensmith/tweensmith):
+
+```bash
+npm pack @tweensmith/mcp@latest
+tar -xzf tweensmith-mcp-*.tgz
+```
+
+Copy two folders from `package/components/`, side by side, into `components`, inside `src` if the project has a `src` folder:
 
 - `components/<slug>/`, the component
 - `components/_shared/`, once and whole
 
-A component can be built from others, and you need those folders too. **Files** on its page lists every file it takes, and [Composition](https://tweensmith.com/docs/foundations/composition) lists which components bring others. Each folder has its own TypeScript declarations, so a TypeScript project needs no other setting. A folder's `meta.json`, and its `demo.jsx` if it has one, are for these docs and the MCP server: an app needs neither. Put `LICENSE`, from the top of the repository, in `_shared`: the licence asks for its text to stay with the code.
+A component can be built from others, and you need those folders too. **Files** on its page lists every file it takes, and [Composition](https://tweensmith.com/docs/foundations/composition) lists which components bring others. Each folder has its own TypeScript declarations, so a TypeScript project needs no other setting. A folder's `meta.json`, and its `demo.jsx` if it has one, are for these docs and the MCP server: an app needs neither. Put `LICENSE` and `release.json`, from the top of the package, in `_shared`: the licence asks for its text to stay with the code, and `release.json` records the version. Take the next component from that same version, with the version in place of `latest`. To move to a newer one, take `_shared` and the components you have from it together.
 
 ### From the registry
 
@@ -1628,6 +1635,7 @@ Read as the element it is: a heading at its level when `as` (or the kind's defau
 
 ## Changelog
 
+- 0.1.0 (2026-12-08), fixed: Fluid hero, display and h1 no longer fall to the surrounding text's size in a browser that refuses atan2() of a container length against a pixel length. Such a browser now steps, in whole pixels, from the step below at 390px of container to the kind's own at 768px, in sixteen even steps before rounding; a browser without container units takes the kind's own size. Where the smooth travel worked it is unchanged.
 - 0.1.0 (2026-11-28), changed: The type scale moved to the Theme: each kind reads --ts-type-<kind>-size, -weight, -leading and -tracking in place of --ts-text-<kind>-…, with the same values. Text's own attributes and its four variables (measure and the three for code) are listed in the record's styling field.
 - 0.1.0 (2026-11-27), added: First version of Text.
 
@@ -2090,6 +2098,7 @@ Decorative by default: role="none" and hidden from assistive technology. With `d
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), changed: The gallery's sample address uses the reserved `.example` ending (you@company.example) instead of a made-up domain that could be someone's real site. Only sample text changed.
 - 0.1.0 (2026-11-28), changed: The margins from `spacing` and the width and margins from `inset` are set by the stylesheet now, not written on the element, so a single class of your own can change them. It looks the same.
 - 0.1.0 (2026-11-25), changed: Font sizes are whole pixels now: each half-pixel size went up to the next pixel.
 - 0.1.0 (2026-11-22), added: First version of Separator.
@@ -2097,7 +2106,7 @@ Decorative by default: role="none" and hidden from assistive technology. With `d
 ## Related
 
 - [Card](https://tweensmith.com/docs/components/card): The general surface: a titled card or panel for a block of anything (a settings section, an order summary, a sign-in panel, a feed).
-- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 - [Carousel](https://tweensmith.com/docs/components/carousel): Flat slides in a row that you drag, flick, swipe sideways on a trackpad or step through with arrows, dots and keys.
 
 ---
@@ -2941,6 +2950,9 @@ function Stars() {
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), changed: The gallery's sample form uses the reserved `.example` ending for its address prefix (fernwork.example/) instead of a made-up domain that could be someone's real site. Only sample text changed.
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), changed: The "Create a workspace" form the gallery shows moved out of the component into a file of its own, which an install does not include. The component no longer imports Button, so installing Field no longer brings it along. With `demo` and no sample file the Field draws from its props. Field, Fieldset, Label and ErrorSummary and the gallery's sample are unchanged.
 - 0.1.0 (2026-11-30), changed: The record types the event that ErrorSummary's `onNavigate` gets as React's own, `React.MouseEvent<HTMLAnchorElement>`: the click on the error's link. It was typed with the browser's event. Nothing in the component changed.
 - 0.1.0 (2026-11-30), fixed: A control given as the child from a server component is tied to the label, the hint and the error. Next.js's development server hands such an element over in a form Field did not recognise, so the control was left without its id and aria-describedby and the label pointed at nothing. A control given from a client component behaves as before.
@@ -3518,6 +3530,7 @@ A password input named by `label`. The strength level, "Strong password" or `err
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rule already met by the value at first render has its tick written visible in a server's HTML and still while the page hydrates; a rule met later, as the person types, still ticks in.
 - 0.1.0 (2026-11-30), changed: The record types the event of `onFocus` and `onBlur` as React's own, `React.FocusEvent<HTMLInputElement>`, which is what they always received. It was typed with the browser's event. Nothing in the component changed.
 - 0.1.0 (2026-11-30), accessibility: Placeholder text is drawn in the second ink at full strength (it was 75% of it), so it stands at least 4.5 to 1 against the field in every preset and both modes.
 - 0.1.0 (2026-11-28), changed: `data-readonly` on the root while `readOnly` is on, as on the other fields.
@@ -4232,6 +4245,8 @@ A radiogroup named by `label` (or `aria-label`); each segment is a radio named b
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), motion: The thumb asks the browser for a layer of its own (`will-change: transform`) only while it moves, and gives it back 300ms after its last frame; it held one for as long as the control was on the page. The thumb's movement is unchanged.
+- 0.1.0 (2026-12-04), accessibility: Every segment takes a 44px press on a touch screen or a narrow window. The 3px ring between the track's edge and the segments now counts as part of the segment it lines up with (it took no press before, so the segments' 38px was all there was), and outside `fill` a segment is at least 44px wide there, which mostly changes icon-only segments, 38px before. Nothing you see changed otherwise.
 - 0.1.0 (2026-12-01), fixed: The record's example compiles under strict TypeScript: it keeps the value as `setView(String(v))`, since an option's value may be a number. The component did not change.
 - 0.1.0 (2026-11-30), changed: The record types `onChange`'s event as what it is: the browser's own pointer event for a click or a drag, React's for an arrow key or a choice made through a screen reader, and null on a form reset. It was typed as the browser's plain Event. Nothing in the component changed.
 - 0.1.0 (2026-11-30), changed: The sample (`demo`) draws its controls through the exported component, as Swatch's sample now does. Swatch's sample failed on React 18 for calling the component the other way; no fault was seen here, and nothing on screen changes.
@@ -5116,6 +5131,8 @@ A spinbutton named by `label` (or `aria-label`; `hideLabel` keeps the name witho
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-28), changed: The root carries data-disabled, data-readonly and data-invalid while each state is on; the record lists them in its styling field. New `labels` prop: the buttons' names ("Increase {name}", "Decrease {name}") and the value with its unit come from one English table, which `labels` or a Phrasebook on Theme can change; `incrementLabel` and `decrementLabel` still win.
 - 0.1.0 (2026-11-28), fixed: Right to left: ArrowLeft adds a step and ArrowRight takes one away (ArrowUp and ArrowDown are unchanged), and the unit keeps its gap on the reading side.
 - 0.1.0 (2026-11-25), changed: Font sizes it takes from the kit's shared parts are whole pixels now: each half-pixel size went up to the next pixel.
@@ -5359,7 +5376,7 @@ The attributes are on the root, where your `className` lands. The root is `<div>
 | Variable | Default | What it sets |
 |---|---|---|
 | `--ts-slider-track-thickness` | 3px, 4px or 6px by size | The track's thickness |
-| `--ts-slider-track-fill` | `--ts-surface2` | The track's colour where the value has not filled it |
+| `--ts-slider-track-fill` | `--ts-ink` at 48% (40% in dark mode) | The track's colour where the value has not filled it |
 | `--ts-slider-value-fill` | `--ts-accent` (with an error: `--ts-danger`) | The filled part of the track and the ticks it has passed |
 | `--ts-slider-radius` | fully round | The track's corners |
 | `--ts-slider-thumb-size` | 18px, 22px or 26px by size (on touch 24px, 28px or 32px); its target stays 44px or more | The thumb's width and height |
@@ -5399,6 +5416,7 @@ One slider (role slider) named by `label`, else `aria-label`, else "Value". It s
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), accessibility: The part of the track the value has not filled is drawn in ink at 48% (40% in dark mode), as Switch's off track is, so the track stands at 3:1 or more against the page in every preset; it was the second surface, which some presets drew close to the page. `--ts-slider-track-fill` still overrides it.
 - 0.1.0 (2026-11-30), changed: The record types `step` as a number or "any", which the slider always took, and lets a `marks` list hold a null entry, which it always left out. Nothing in the component changed.
 - 0.1.0 (2026-11-30), added: First version of Slider.
 
@@ -5825,10 +5843,11 @@ Unless a row says otherwise, the attributes are on the root, where your `classNa
 
 ## Screen readers
 
-A group with no name of its own: name it with `aria-label` or `aria-labelledby`. The error line is its description while one shows. The header is a polite live region: it reads the picked date in full ("Thursday, December 10, 2026", where the eye gets "Thu, Dec 10, 2026") or the range, and the line under it, which is the count of days or what to do next ("Pick an end date"), and while a range is half picked each move reads the range it would make. Each month is a grid named by its month and year ("December 2026") with the weekdays as column headers read in full ("Monday"). Each day is a button named by its whole date and then what applies: "today", "start", "end", or "selected" in single mode ("Tuesday, December 1, 2026, today"). A picked start or end day is pressed, and its cell and the cells between the two are selected; a day that cannot be picked is disabled. Clear, Previous month and Next month are named buttons, and a month button that cannot go further is disabled. An error, yours or the one `required` shows, is an alert. `disabled` marks the group and its grids aria-disabled; `readOnly` marks the grids aria-readonly.
+A group with no name of its own: name it with `aria-label` or `aria-labelledby`. The error line is its description while one shows. The header is a polite live region: it reads the picked date in full ("Thursday, December 10, 2026", where the eye gets "Thu, Dec 10, 2026") or the range, and the line under it, which is the count of days or what to do next ("Pick an end date"), and while a range is half picked each move reads the range it would make. Each month is a grid named by its month and year ("December 2026") with the weekdays as column headers read in full ("Monday"). Each day is a button named by its whole date and then what applies: "today", "start", "end", or "selected" in single mode ("Tuesday, December 1, 2026, today"); today's button is also `aria-current="date"`. A picked start or end day is pressed, and its cell and the cells between the two are selected; a day that cannot be picked is disabled. Clear, Previous month and Next month are named buttons, and a month button that cannot go further is disabled. An error, yours or the one `required` shows, is an alert. `disabled` marks the group and its grids aria-disabled; `readOnly` marks the grids aria-readonly.
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), accessibility: Today's day button carries `aria-current="date"`, so a screen reader that reports the current date says so as well as reading "today" in the name. Nothing you see changed.
 - 0.1.0 (2026-12-01), changed: The header shows a picked date in a short form, "Thu, Dec 10, 2026", on one line; the long form wrapped onto two or three lines in a one-month calendar and the header changed height from date to date. A screen reader is still given the date in full. `formatDate` is asked for a new kind, "medium", for that text (it was asked for "long"): return undefined for it to keep ours. Clear's side padding went from 10px to 6px to give the date room.
 - 0.1.0 (2026-12-01), changed: While a range is being previewed the line under the heading reads "27 nights · pick to confirm"; it read "click to confirm", which did not fit someone moving the band with the arrow keys. The new words are slightly narrower, so no layout changed. Your own `labels.confirm`, or a Phrasebook's, is used as before.
 - 0.1.0 (2026-12-01), fixed: A key that would move focus onto a day `isDateDisabled` switches off did nothing you could see, and the next press jumped past it; PageUp or PageDown onto such a day dropped focus to the page. The move now carries on to the next day that can be picked: arrows keep going the same way, Home and End stop at the first or last usable day of the week, PageUp and PageDown take the nearest usable day of the month. With none to reach, focus stays where it is. With no days switched off nothing changed.
@@ -6261,6 +6280,7 @@ Warning and danger banners are role="alert" and info and success banners role="s
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), changed: The sample's addresses use the reserved `.example` ending (studio.example) instead of a made-up domain that could be someone's real site. Only sample text changed.
 - 0.1.0 (2026-12-01), fixed: The record's example compiles under strict TypeScript: its error state is `useState<Error | null>(null)`. The component did not change.
 - 0.1.0 (2026-11-30), changed: The record types the event of `onAction` and `onSecondary` as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what they always received. It was typed with the browser's event, which refused a handler written the usual React way in strict TypeScript. Nothing in the component changed.
 - 0.1.0 (2026-11-28), changed: The root carries data-empty when there is nothing to show, data-open while the banner shows, and data-disabled and data-loading while those props are on, for your own CSS to hook. The default words of the restore link and the × ("Show the banner again", "Dismiss") are kept in a table, so a Phrasebook given to <Theme> translates them; `restoreLabel` and `dismissLabel` still win. The title and the description read their sizes from the theme's type scale (h6 and small); with no scale set they look the same.
@@ -6379,6 +6399,8 @@ A role="progressbar" named by `label` (or an aria-label you pass), with aria-val
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-28), changed: The root carries data-loading while indeterminate and data-success when complete, its promised names are listed in a styling field, and its words ("Step 2 of 5", "Working", "Complete") come from a new `labels` prop or a Phrasebook.
 - 0.1.0 (2026-11-28), fixed: In a right-to-left page the bar and the steps fill from the right, and the indeterminate band drifts from right to left.
 - 0.1.0 (2026-11-25), changed: Font sizes are whole pixels now: each half-pixel size went up to the next pixel.
@@ -6723,6 +6745,9 @@ The bubble is hidden from assistive technology; the host element you wrap carrie
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A badge already showing when the page loads is written visible in a server's HTML and stays still while the page hydrates, so its count reads before any script runs; a badge that appears later still pops in, and a count that changes still rolls.
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-28), changed: Placement takes top-end, top-start, bottom-end and bottom-start, which follow the text direction; top-end is the new default and looks as top-right did in left to right, and the four physical corners still work. The root writes data-empty at 0, for selectors; the record lists what it promises for restyling. A `labels` prop and the Theme's Phrasebook give the screen-reader words.
 - 0.1.0 (2026-11-28), fixed: Right to left: by default the bubble sits on the top left corner, and the "+" of "99+" keeps its small gap from the number.
 - 0.1.0 (2026-11-20), added: First version of Badge Counter.
@@ -7258,6 +7283,7 @@ A dialog with aria-modal, named by `title` (by `triggerLabel` when there is no t
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), fixed: A dialog taller than the screen stays on it and scrolls only between its title and its buttons, which stay in view. On a phone it used to grow past the screen (964px tall on a 560px one) and could not be scrolled at all; on a wider screen the title and buttons scrolled away with the content. What you pass as children now sits in a `.ts-modal__body` element, with room around it (6px above and below, 10px at the sides) so a field's focus ring is not cut. A dialog that fits looks exactly as before.
 - 0.1.0 (2026-12-01), fixed: The record types `confirmVariant` as Button's five variants (primary, secondary, ghost, danger, danger-quiet) where it said any string, so a misspelt variant is caught by TypeScript. The component did not change.
 - 0.1.0 (2026-11-30), changed: The invite form the gallery shows inside the dialog moved out of the component into a file of its own, which an install does not include. The component no longer imports Text Field, so installing Modal no longer brings it along; Button stays, for the dialog's own confirm button. With `demo` and no sample file the dialog shows the props it was given. The dialog itself and the gallery's sample are unchanged.
 - 0.1.0 (2026-11-30), changed: The record types a ref given as `returnFocusTo` as `RefObject<HTMLElement | null>`, which is what `useRef<HTMLButtonElement>(null)` gives under React 19's types; a plain ref was refused before. Nothing in the component changed.
@@ -8367,6 +8393,8 @@ A nav landmark named by `ariaLabel` ("Pagination" by default). Each page button 
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), fixed: On a server-rendered page opened on a phone, React no longer warns that the control size it drew first differs from the server's. The first drawing over server HTML now agrees with the server and the touch size follows at once; the sizes it ends at are the same as before.
 - 0.1.0 (2026-11-30), changed: The record types `onPageChange`'s event as React's own: the click on a control or the key press on the list. It was typed with the browser's events. Nothing in the component changed.
 - 0.1.0 (2026-11-28), changed: The root carries data-disabled and data-loading, its promised names are listed in a styling field, its words go through the Phrasebook (with one "Page {page} of {pages}" entry for the compact line, so word order can change), and a new `linkAs` prop draws the `getHref` links with a router's link.
@@ -8880,6 +8908,8 @@ The rolling digits are hidden from screen readers; a visually hidden copy reads 
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), motion: A digit's wheel asks the browser for a layer of its own (`will-change: transform`) only while it turns, and gives it back when it comes to rest; it held one for as long as it was on the page. A page with many resting tickers keeps less memory. The turn itself is unchanged.
+- 0.1.0 (2026-12-02), fixed: Under React's StrictMode in development, a number that grew by a digit left its new leading digits blank. They now roll in as they do in a production build.
 - 0.1.0 (2026-11-28), changed: The number carries data-loading while loading and data-empty when it has no value, its promised names are listed in a styling field, and the words read to screen readers ("loading", and the label before the value) can come from a Phrasebook.
 - 0.1.0 (2026-11-28), fixed: In a right-to-left page the digits keep their left-to-right order, and the up/down arrow sits at the end the space is kept for, not over the digits.
 - 0.1.0 (2026-11-25), fixed: In the sample, the row of buttons keeps each label on one line on phones 360px wide and up; narrower than that, the row wraps as a whole.
@@ -9135,6 +9165,8 @@ With `people`, a group named by `label` (default: the names shown and the overfl
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), changed: The record types the click event of a person's `onClick`, `onSelect` and `onOverflowClick` as React's own, `React.MouseEvent<HTMLButtonElement>`, and says that a face with `href` is a link whose click it then is. It was typed with the browser's event. Nothing in the component changed.
 - 0.1.0 (2026-11-28), changed: Writes data-open while the stack is fanned out and data-disabled while disabled, for selectors; the record lists what it promises for restyling. A `labels` prop and the Theme's Phrasebook give the stack's words, and names are joined in the locale's way. A face with `href` is drawn with `linkAs`, or the Theme's link setting. A person's data-… and aria-… keys reach its face.
 - 0.1.0 (2026-11-28), fixed: Right to left: the stack runs from the right, the faces fan out to the left, the presence dot and the chip's number sit on the mirrored side.
@@ -9153,7 +9185,7 @@ With `people`, a group named by `label` (default: the names shown and the overfl
 
 Free · Display, Containers · React (web) · since 0.1.0
 
-A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 
 Each answer measures its content and springs its height open, the content rising in just after the height starts, while the questions below glide down; the plus retracts its arm into a minus (a path morph). In single mode the clicked question stays under the pointer while the one above closes, by compensating scroll every frame. Live search filters with FLIP, highlights matched words in questions and answers, opens answers that matched only in their body, and notes matches on hidden synonyms; the empty state suggests popular searches, points to matches in other topics and offers a support chat. Topic chips with rolling counts and a sliding indicator filter with motion (a scroll-snap rail on phones, a vertical list in the two-column layout). Every answer has a deep link (#faq-id), a copy-link button and a Was this helpful? control whose picked pill morphs into a thank-you. WAI-ARIA accordion: buttons in headings, aria-expanded, aria-controls, labelled regions, Up/Down/Home/End between questions, Down from search, / to search, Esc to clear. Plain, cards and two-column layouts; Expand all / Collapse all cascades in multiple mode.
 
@@ -9284,6 +9316,10 @@ A section named by `ariaLabel` (else the eyebrow or title); each question is a b
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), changed: The sample help centre behind `demo` is Northwind's, the kit's one sample company, in place of a made-up travel eSIM brand, and its support chat names Linda; the questions and answers are otherwise the same.
+- 0.1.0 (2026-12-03), fixed: The header, search, topics, questions and help card are written visible in a server's HTML, so the questions read before any script runs, and stay still while the page hydrates; they rise in only when Accordion is drawn by the client after the page is up.
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), fixed: On a server-rendered page opened on a phone, the accordion hydrates without an error. Its first drawing in the browser left out the search field's `/` key hint, which the server had sent, so React reported a mismatch and built the accordion again. The first drawing over server HTML now agrees with the server and the phone layout follows at once. A page built in the browser alone draws as before.
 - 0.1.0 (2026-11-30), fixed: With `mode="multiple"` and a parent that controls `value`, a change the parent refuses no longer sticks: the next press on that question asks again, and later requests no longer carry the refused question. Before, a refusal left that question dead to presses and keys until something else changed. Single mode and an accordion that keeps its own state behave as before.
 - 0.1.0 (2026-11-30), changed: The record types `onContact`'s event as React's own, `React.MouseEvent<HTMLAnchorElement>`, and says when it comes: only from the help card's link; the buttons call it with nothing. It was typed with the browser's event. Nothing in the component changed.
@@ -9436,7 +9472,7 @@ A region named by `label` with the role description "carousel" and the descripti
 
 ## Related
 
-- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+- [Accordion / FAQ](https://tweensmith.com/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 - [Separator](https://tweensmith.com/docs/components/separator): A hairline rule between two groups of content, the same weight as the kit's card edges.
 - [Card](https://tweensmith.com/docs/components/card): The general surface: a titled card or panel for a block of anything (a settings section, an order summary, a sign-in panel, a feed).
 
@@ -9535,15 +9571,15 @@ Brief is what you hand a coding agent before it starts work with Tweensmith.
 
 | Piece | What it is | Where |
 |---|---|---|
-| MCP server | 8 tools: search by what the interface needs to do, a component's source and spec, the tokens, the recipes | `mcp/server.mjs`, [set it up](https://tweensmith.com/docs/agents/mcp) |
+| MCP server | 8 tools: search by what the interface needs to do, a component's source and spec, the tokens, the recipes | `@tweensmith/mcp` on npm, [set it up](https://tweensmith.com/docs/agents/mcp) |
 | llms.txt | A map of these docs as plain text. Every page is also Markdown at its own address with `.md` added | [llms.txt](https://tweensmith.com/docs/llms.txt), [llms-full.txt](https://tweensmith.com/docs/llms-full.txt) |
-| Skill | The kit's rules for an agent building an app: wrap in a Theme, never hard-code colour, pick springs by name, give everything a rest state | `skills/tweensmith/SKILL.md` |
-| AGENTS.md | The rules for an agent working inside the repository | `AGENTS.md` |
-| Guidelines | The full rules the skill is drawn from, served by `get_guidelines` | `guidelines.md` |
+| Skill | The kit's rules for an agent building an app: wrap in a Theme, never hard-code colour, pick springs by name, give everything a rest state | [SKILL.md](https://tweensmith.com/docs/SKILL.md), or `skills/tweensmith/` in the repository |
+| AGENTS.md | The rules for an agent working inside the repository | `AGENTS.md` in the repository |
+| Guidelines | The full rules the skill is drawn from, served by `get_guidelines` | `guidelines.md` in the package and in the repository |
 
 ## Install the skill
 
-Copy the folder `skills/tweensmith/` into the folder your agent loads skills from. For Claude Code that is `.claude/skills/` in the project.
+Save [SKILL.md](https://tweensmith.com/docs/SKILL.md) in a folder named `tweensmith`, inside the folder your agent loads skills from. For Claude Code that is `.claude/skills/tweensmith/SKILL.md` in the project.
 
 ## Prompt for a recipe
 
@@ -9552,7 +9588,8 @@ A recipe is a whole screen assembled from components, with its layout, props, st
 ```text
 Build the sign-in screen from the Tweensmith recipe "sign-in".
 Call get_recipe for it first, then get_component for each component it names.
-Use each component's source as it is and tune it through props.
+Copy each component's files from the package @tweensmith/mcp, at the version in _shared/release.json if there is one. Do not type them out.
+Use the source as it is and tune it through props.
 Check the result against the recipe's acceptance list.
 ```
 
@@ -9560,16 +9597,26 @@ Check the result against the recipe's acceptance list.
 
 # MCP server
 
-A local server your coding agent asks for components. It runs with Node from the kit's folder and reads the same files these docs are generated from.
+A local server your coding agent asks for components. It comes as one npm package, `@tweensmith/mcp`, with every free web component inside it, and needs Node 20 or newer. It answers from the same files these docs are generated from and makes no network requests of its own.
+
+Here is one job an agent took, in the order given [below](#the-order-to-call-them-in), with what the server answered:
+
+```session
+ask: Let people choose a plan.
+call: search_components {"query": "let people choose a plan", "tier": "free"}
+answer: 13 KB · 5 matches, best first: Choice Cards, Liquid Tabs, Radio Group, Mode Switch, Select
+call: get_component {"slug": "choice-cards", "detail": "reference"}
+answer: 10 KB · 24 props, 5 states, presets Interests and Stacked, the source left out
+call: get_component {"slug": "choice-cards"}
+answer: 90 KB · 5 files and their declarations: choice-cards/index.jsx, _shared/field.jsx, _shared/icons.jsx, _shared/theme.jsx, _shared/themes.js
+```
 
 ## Connect it
-
-In each of these, put the full path of the kit's folder in place of `/absolute/path/to/tweensmith`.
 
 ### Claude Code
 
 ```bash
-claude mcp add tweensmith -- node /absolute/path/to/tweensmith/mcp/server.mjs
+claude mcp add tweensmith -- npx -y @tweensmith/mcp@latest
 ```
 
 It is added for the folder you run this in. With `--scope user` after `add`, it is there in every project. `claude mcp list` says whether it is connected.
@@ -9582,10 +9629,8 @@ Save this as `.cursor/mcp.json` in the project, or as `~/.cursor/mcp.json` for e
 {
   "mcpServers": {
     "tweensmith": {
-      "command": "node",
-      "args": [
-        "/absolute/path/to/tweensmith/mcp/server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@tweensmith/mcp@latest"]
     }
   }
 }
@@ -9601,7 +9646,7 @@ cursor-agent mcp list-tools tweensmith
 ### Codex
 
 ```bash
-codex mcp add tweensmith -- node /absolute/path/to/tweensmith/mcp/server.mjs
+codex mcp add tweensmith -- npx -y @tweensmith/mcp@latest
 ```
 
 It goes into `~/.codex/config.toml`, for every project.
@@ -9609,14 +9654,33 @@ It goes into `~/.codex/config.toml`, for every project.
 ### OpenCode
 
 ```bash
-opencode mcp add tweensmith -- node /absolute/path/to/tweensmith/mcp/server.mjs
+opencode mcp add tweensmith -- npx -y @tweensmith/mcp@latest
 ```
 
 It goes into OpenCode's own settings, for every project. `opencode mcp list` says whether it is connected.
 
 ### Other clients
 
-Most take the block under [Cursor](#cursor) in their MCP settings.
+Most take this block in their MCP settings:
+
+```json
+{
+  "mcpServers": {
+    "tweensmith": {
+      "command": "npx",
+      "args": ["-y", "@tweensmith/mcp@latest"]
+    }
+  }
+}
+```
+
+### Offline
+
+`@latest` has npm look for a newer version each time the server starts. Without a connection that can take longer than a client waits. Once the server has run before, `--prefer-offline` in front of the package name starts it without a connection, and npm then stops looking for newer versions.
+
+### From a clone
+
+The server also runs from a clone of [the repository](https://github.com/Tweensmith/tweensmith). Run `npm install` in it, then give your client `node` as the command and the full path to `mcp/server.mjs`.
 
 ## Tools
 
@@ -9634,8 +9698,8 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 ## The order to call them in
 
 1. `search_components` with what the screen needs, in plain words. Pass `tier: "free"` when the project uses the free components only. `list_components` with `brief: true` gives the whole catalogue in one short answer.
-2. `get_component` with `detail: "reference"` for the match's props: every prop with its type, default and tested range, and the presets, states and keys, without the source (26 KB at most). The component's Markdown page holds the same facts: `docs/generated/md/components/<slug>.md` in the kit's folder, and the component's address here with `.md` added.
-3. `get_component` in full when you are ready to add the files. Its reply carries the source and every shared file it imports, with their TypeScript declarations, and runs from 59 to 251 KB. Use the source as it is and tune it through props, inside the tested ranges.
+2. `get_component` with `detail: "reference"` for the match's props: every prop with its type, default and tested range, and the presets, states and keys, without the source (26 KB at most). The component's page here, with `.md` added to its address, holds the same facts.
+3. `get_component` in full for the source and every shared file it imports, with their TypeScript declarations. Its reply runs from 59 to 252 KB, which a client may save to a file instead of showing. To add the component, [copy its files](https://tweensmith.com/docs/start/install#get-the-files). Do not type them out. Use the source as it is and tune it through props, inside the tested ranges.
 4. `get_recipe` when the job is a whole screen.
 5. `get_design_tokens` for anything that is not a component, and `get_guidelines` before designing a screen.
 
@@ -9645,7 +9709,7 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 
 ## 0.1.0
 
-2026-11-20 to 2026-12-01
+2026-11-20 to 2026-12-08
 
 | Kind | Component | Change |
 |---|---|---|
@@ -9708,9 +9772,11 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | changed | Several components | Font sizes are whole pixels now: each half-pixel size went up to the next pixel. In [Accordion / FAQ](https://tweensmith.com/docs/components/accordion), [Alert Banner](https://tweensmith.com/docs/components/alert-banner), [Avatar](https://tweensmith.com/docs/components/avatar), [Avatar Group](https://tweensmith.com/docs/components/avatar-group), [Badge](https://tweensmith.com/docs/components/badge), [Breadcrumbs](https://tweensmith.com/docs/components/breadcrumbs), [Checkbox](https://tweensmith.com/docs/components/checkbox), [Choice Cards](https://tweensmith.com/docs/components/choice-cards), [Combobox](https://tweensmith.com/docs/components/combobox), [Copy Button](https://tweensmith.com/docs/components/copy-button), [Date Picker](https://tweensmith.com/docs/components/date-picker), [Drawer](https://tweensmith.com/docs/components/drawer), [Empty State](https://tweensmith.com/docs/components/empty-state), [Field](https://tweensmith.com/docs/components/field), [Icon Toolbar](https://tweensmith.com/docs/components/icon-toolbar), [Loader](https://tweensmith.com/docs/components/loader), [Modal](https://tweensmith.com/docs/components/modal), [Pagination](https://tweensmith.com/docs/components/pagination), [Password Field](https://tweensmith.com/docs/components/password-field), [Popover](https://tweensmith.com/docs/components/popover), [Progress](https://tweensmith.com/docs/components/progress), [Radio Group](https://tweensmith.com/docs/components/radio-group), [Range Slider](https://tweensmith.com/docs/components/range-slider), [Rating](https://tweensmith.com/docs/components/rating), [Select](https://tweensmith.com/docs/components/select), [Separator](https://tweensmith.com/docs/components/separator), [Skeleton](https://tweensmith.com/docs/components/skeleton), [Switch](https://tweensmith.com/docs/components/switch), [Tabs](https://tweensmith.com/docs/components/tabs), [Tag Input](https://tweensmith.com/docs/components/tag-input), [Toast Stack](https://tweensmith.com/docs/components/toast-stack) and [Tooltip](https://tweensmith.com/docs/components/tooltip). |
 | changed | Several components | Font sizes it takes from the kit's shared parts are whole pixels now: each half-pixel size went up to the next pixel. In [Dropdown Menu](https://tweensmith.com/docs/components/dropdown-menu), [OTP Input](https://tweensmith.com/docs/components/otp-input), [Segmented Control](https://tweensmith.com/docs/components/segmented-control), [Stepper](https://tweensmith.com/docs/components/stepper), [Text Field](https://tweensmith.com/docs/components/text-field) and [Textarea](https://tweensmith.com/docs/components/textarea). |
 | changed | Several components | A look can scale every field with one number, `--ts-size` (1 when unset), the one Button and Switch take: the box's height, the text, the label and the message line follow. On phones and touch screens the text stays 16px. Nothing changes where it is not set. In [Password Field](https://tweensmith.com/docs/components/password-field) and [Text Field](https://tweensmith.com/docs/components/text-field). |
+| changed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | The sample help centre behind `demo` is Northwind's, the kit's one sample company, in place of a made-up travel eSIM brand, and its support chat names Linda; the questions and answers are otherwise the same. |
 | changed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | The record types `onContact`'s event as React's own, `React.MouseEvent<HTMLAnchorElement>`, and says when it comes: only from the help card's link; the buttons call it with nothing. It was typed with the browser's event. Nothing in the component changed. |
 | changed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | Each open question carries data-open with no value (it was data-open="true" or "false"), and each question that can't be opened carries data-disabled; the root carries data-disabled when `disabled` is on and data-empty when no question shows. An item's or a topic's own data- and aria- keys reach its element. The plain, cards and columns layouts set the root's look one class strong, so a single class of your own overrides its background, corners and shadow. Headings and running text read their sizes from the theme's type scale; with no scale set nothing looks different. |
 | changed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | Every word the accordion writes is kept in one table, read through a new `labels` prop and a Phrasebook given to <Theme>; the counts use plural forms. The English is unchanged. |
+| changed | [Alert Banner](https://tweensmith.com/docs/components/alert-banner) | The sample's addresses use the reserved `.example` ending (studio.example) instead of a made-up domain that could be someone's real site. Only sample text changed. |
 | changed | [Alert Banner](https://tweensmith.com/docs/components/alert-banner) | The record types the event of `onAction` and `onSecondary` as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what they always received. It was typed with the browser's event, which refused a handler written the usual React way in strict TypeScript. Nothing in the component changed. |
 | changed | [Alert Banner](https://tweensmith.com/docs/components/alert-banner) | The root carries data-empty when there is nothing to show, data-open while the banner shows, and data-disabled and data-loading while those props are on, for your own CSS to hook. The default words of the restore link and the × ("Show the banner again", "Dismiss") are kept in a table, so a Phrasebook given to <Theme> translates them; `restoreLabel` and `dismissLabel` still win. The title and the description read their sizes from the theme's type scale (h6 and small); with no scale set they look the same. |
 | changed | [Avatar](https://tweensmith.com/docs/components/avatar) | The record types `onClick`'s event as React's own, `React.MouseEvent<HTMLButtonElement>`, and says that with `href` the avatar is a link and the handler runs on the link's click. It was typed with the browser's event. Nothing in the component changed. |
@@ -9752,6 +9818,7 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | changed | [Dropdown Menu](https://tweensmith.com/docs/components/dropdown-menu) | The trigger carries data-open while the menu is open (your own trigger too) and the built-in button data-disabled, listed in a styling field. An item's label and icon take a node as well as a string; typeahead and the announcement read `textValue`, else a string label, else the label's words. The phone drill-down's Back row reads its word from a new `labels` prop, then a Phrasebook on <Theme>. |
 | changed | [Empty State](https://tweensmith.com/docs/components/empty-state) | The record types the click event of `onAction` and `onSecondary` as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what they always received. It was typed with the browser's event. Nothing in the component changed. |
 | changed | [Empty State](https://tweensmith.com/docs/components/empty-state) | The root carries data-disabled and data-loading while those props are on, for your own CSS to hook. The framed look (background, corners, edge) is one class strong, so a single class of your own overrides it. The title and the description read their sizes from the theme's type scale (h4 and body), so a retuned scale moves them; with no scale set they look the same. |
+| changed | [Field](https://tweensmith.com/docs/components/field) | The gallery's sample form uses the reserved `.example` ending for its address prefix (fernwork.example/) instead of a made-up domain that could be someone's real site. Only sample text changed. |
 | changed | [Field](https://tweensmith.com/docs/components/field) | The "Create a workspace" form the gallery shows moved out of the component into a file of its own, which an install does not include. The component no longer imports Button, so installing Field no longer brings it along. With `demo` and no sample file the Field draws from its props. Field, Fieldset, Label and ErrorSummary and the gallery's sample are unchanged. |
 | changed | [Field](https://tweensmith.com/docs/components/field) | The record types the event that ErrorSummary's `onNavigate` gets as React's own, `React.MouseEvent<HTMLAnchorElement>`: the click on the error's link. It was typed with the browser's event. Nothing in the component changed. |
 | changed | [Field](https://tweensmith.com/docs/components/field) | The record lists what a stylesheet can rely on in its styling field: data-invalid and data-disabled on Field's root, and data-layout, now written only for "row" (nothing is written for the default "stack"). Field's, Label's and Fieldset's own data-disabled and data-invalid now win over an attribute of the same name passed in. The hint, the Fieldset's description, ErrorSummary's title and its entries read their size from the type scale (small, h6, body), with the same sizes as before when no scale is set. |
@@ -9806,6 +9873,7 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | changed | [Select](https://tweensmith.com/docs/components/select) | For TypeScript: a single Select's value, defaultValue and onChange take one value (V \| null), and a multiple one takes a list. Code that passed an array to a single Select is now refused. The usage example declares its state as useState<string \| null>(null). |
 | changed | [Select](https://tweensmith.com/docs/components/select) | The root carries data-open, data-empty, data-loading, data-disabled, data-readonly and data-invalid while each is true, listed with its promised names in a styling field. An option's own data-* and aria-* keys go onto its row. Its words are read through `labels`, then a Phrasebook on <Theme>, then English. The description line under an option and the empty note read their size from the type scale. |
 | changed | [Select](https://tweensmith.com/docs/components/select) | A look can scale every field with one number, `--ts-size` (1 when unset), the one Button and Switch take: the trigger's height, its text, the label and the message line follow (the popup's options keep their size). On phones and touch screens the text stays 16px. Nothing changes where it is not set. |
+| changed | [Separator](https://tweensmith.com/docs/components/separator) | The gallery's sample address uses the reserved `.example` ending (you@company.example) instead of a made-up domain that could be someone's real site. Only sample text changed. |
 | changed | [Separator](https://tweensmith.com/docs/components/separator) | The margins from `spacing` and the width and margins from `inset` are set by the stylesheet now, not written on the element, so a single class of your own can change them. It looks the same. |
 | changed | [Skeleton](https://tweensmith.com/docs/components/skeleton) | The root carries data-loading while the placeholder shows, for your own CSS to hook. The hidden "Loading" name is kept in a table of words, so a Phrasebook given to <Theme> translates it; a `label` of your own is used as it is. |
 | changed | [Slider](https://tweensmith.com/docs/components/slider) | The record types `step` as a number or "any", which the slider always took, and lets a `marks` list hold a null entry, which it always left out. Nothing in the component changed. |
@@ -9833,6 +9901,9 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | changed | [Textarea](https://tweensmith.com/docs/components/textarea) | A look can scale every field with one number, `--ts-size` (1 when unset), the one Button and Switch take: the text, its line height, the label and the message line follow, and the box grows by the same lines. On phones and touch screens the text stays 16px. Nothing changes where it is not set. |
 | changed | [Toast Stack](https://tweensmith.com/docs/components/toast-stack) | Each toast carries data-open while it shows (it goes as the toast leaves) and takes the data- and aria- keys given to toast(); the promised names are listed in a styling field, the × button's name comes from a new `labels` prop or a Phrasebook, the title reads the type scale, and the edge-distance variables written from `offset` lost the prefix. |
 | changed | [Tooltip](https://tweensmith.com/docs/components/tooltip) | The trigger carries data-open while its bubble is shown (inside a TooltipGroup, only the trigger the bubble is at), listed in a styling field. The words said for a shortcut that cannot be written as aria-keyshortcuts come from a new `labels` prop or a Phrasebook on <Theme>. The bubble's text and description read their sizes from the type scale. |
+| fixed | Several components | A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them. In [Accordion / FAQ](https://tweensmith.com/docs/components/accordion), [Avatar Group](https://tweensmith.com/docs/components/avatar-group), [Badge Counter](https://tweensmith.com/docs/components/badge-counter), [Field](https://tweensmith.com/docs/components/field), [Pagination](https://tweensmith.com/docs/components/pagination), [Progress](https://tweensmith.com/docs/components/progress) and [Stepper](https://tweensmith.com/docs/components/stepper). |
+| fixed | Several components | A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it. In [Accordion / FAQ](https://tweensmith.com/docs/components/accordion), [Avatar Group](https://tweensmith.com/docs/components/avatar-group), [Badge Counter](https://tweensmith.com/docs/components/badge-counter), [Field](https://tweensmith.com/docs/components/field), [Pagination](https://tweensmith.com/docs/components/pagination), [Progress](https://tweensmith.com/docs/components/progress) and [Stepper](https://tweensmith.com/docs/components/stepper). |
+| fixed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | The header, search, topics, questions and help card are written visible in a server's HTML, so the questions read before any script runs, and stay still while the page hydrates; they rise in only when Accordion is drawn by the client after the page is up. |
 | fixed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | On a server-rendered page opened on a phone, the accordion hydrates without an error. Its first drawing in the browser left out the search field's `/` key hint, which the server had sent, so React reported a mismatch and built the accordion again. The first drawing over server HTML now agrees with the server and the phone layout follows at once. A page built in the browser alone draws as before. |
 | fixed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | With `mode="multiple"` and a parent that controls `value`, a change the parent refuses no longer sticks: the next press on that question asks again, and later requests no longer carry the refused question. Before, a refusal left that question dead to presses and keys until something else changed. Single mode and an accordion that keeps its own state behave as before. |
 | fixed | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | Right to left: answer lists with their numbers and bullets, tables, the search field, the chips and the help card sit on the reading side; the topic chips' arrow keys follow the arrows (ArrowLeft is the next topic); the chip rail fades on the right sides and scrolls the picked chip into view. With an input method, Escape and the arrows in the search field go to it while it is still composing. |
@@ -9844,6 +9915,7 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | fixed | [Avatar Group](https://tweensmith.com/docs/components/avatar-group) | The faces' stacking order stays inside the component, so a stack no longer paints over a menu, sheet or sticky bar that sits above the page. While a face shows its name the group lets go, so the name is still over what follows it. |
 | fixed | [Badge](https://tweensmith.com/docs/components/badge) | The record's example compiles under strict TypeScript: its status table is `as const`, so each tone is one of Badge's tones. The component did not change. |
 | fixed | [Badge](https://tweensmith.com/docs/components/badge) | Right to left: on a touch screen the remove button's and the label's larger touch areas reach toward each other on the mirrored sides. |
+| fixed | [Badge Counter](https://tweensmith.com/docs/components/badge-counter) | A badge already showing when the page loads is written visible in a server's HTML and stays still while the page hydrates, so its count reads before any script runs; a badge that appears later still pops in, and a count that changes still rolls. |
 | fixed | [Badge Counter](https://tweensmith.com/docs/components/badge-counter) | Right to left: by default the bubble sits on the top left corner, and the "+" of "99+" keeps its small gap from the number. |
 | fixed | [Breadcrumbs](https://tweensmith.com/docs/components/breadcrumbs) | Right to left: the chevron separator points the way the trail reads. |
 | fixed | [Button](https://tweensmith.com/docs/components/button) | Height, side padding, type size and full width are set in the button's stylesheet rather than inline, so a class of yours can change them. Nothing looks different. |
@@ -9877,12 +9949,14 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | fixed | [Liquid Tabs](https://tweensmith.com/docs/components/liquid-tabs) | The record's example compiles under strict TypeScript: it keeps the id as `setTab(String(id))`, since a tab id may be a number. The component did not change. |
 | fixed | [Liquid Tabs](https://tweensmith.com/docs/components/liquid-tabs) | On a server-rendered page opened on a phone, React no longer warns that a style it drew first differs from the server's. The first drawing over server HTML now agrees with the server and the phone layout follows at once; where the bar ends up is the same as before. |
 | fixed | [List](https://tweensmith.com/docs/components/list) | The --ts-list-* and --ts-description-list-* variables now take effect from a class of yours or from an element around the list, as well as from style, and a value you set wins at every size and density; the look is unchanged. |
+| fixed | [Modal](https://tweensmith.com/docs/components/modal) | A dialog taller than the screen stays on it and scrolls only between its title and its buttons, which stay in view. On a phone it used to grow past the screen (964px tall on a 560px one) and could not be scrolled at all; on a wider screen the title and buttons scrolled away with the content. What you pass as children now sits in a `.ts-modal__body` element, with room around it (6px above and below, 10px at the sides) so a field's focus ring is not cut. A dialog that fits looks exactly as before. |
 | fixed | [Modal](https://tweensmith.com/docs/components/modal) | The record types `confirmVariant` as Button's five variants (primary, secondary, ghost, danger, danger-quiet) where it said any string, so a misspelt variant is caught by TypeScript. The component did not change. |
 | fixed | [Modal](https://tweensmith.com/docs/components/modal) | An element given as `trigger` from a server component is kept. Next.js's development server hands such an element over in a form the dialog did not recognise, so it drew its own Open button in its place and the page failed to hydrate. A trigger given from a client component behaves as before. |
 | fixed | [Modal](https://tweensmith.com/docs/components/modal) | The default Confirm button works again after a parent that controls `open` refuses to close the dialog. It went dead after the first refused press, with or without `onConfirm`. A double press still calls `onConfirm` once. |
 | fixed | [Modal](https://tweensmith.com/docs/components/modal) | In a right-to-left page the close button sits at the far end of the heading row (the left), not against the title, on phones too. |
 | fixed | [Modal](https://tweensmith.com/docs/components/modal) | The blur of the page behind the dialog now shows in Safari before version 18: the prefixed property is set beside the standard one. |
 | fixed | [Mode Switch](https://tweensmith.com/docs/components/mode-switch) | The record's example compiles under strict TypeScript: `children` and the mode's state are typed. The component did not change. |
+| fixed | [Number Ticker](https://tweensmith.com/docs/components/number-ticker) | Under React's StrictMode in development, a number that grew by a digit left its new leading digits blank. They now roll in as they do in a production build. |
 | fixed | [Number Ticker](https://tweensmith.com/docs/components/number-ticker) | In a right-to-left page the digits keep their left-to-right order, and the up/down arrow sits at the end the space is kept for, not over the digits. |
 | fixed | [Number Ticker](https://tweensmith.com/docs/components/number-ticker) | In the sample, the row of buttons keeps each label on one line on phones 360px wide and up; narrower than that, the row wraps as a whole. |
 | fixed | [OTP Input](https://tweensmith.com/docs/components/otp-input) | The row of cells reads left to right on right-to-left pages too, as a code does, so the first digit is on the left and ArrowLeft and ArrowRight keep their sides. |
@@ -9890,6 +9964,7 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | fixed | [Page Header](https://tweensmith.com/docs/components/page-header) | Its --ts-page-header-* variables now take effect from a class of yours or from an element around the header, as well as from style, and a value you set wins at every size; the look is unchanged. |
 | fixed | [Pagination](https://tweensmith.com/docs/components/pagination) | On a server-rendered page opened on a phone, React no longer warns that the control size it drew first differs from the server's. The first drawing over server HTML now agrees with the server and the touch size follows at once; the sizes it ends at are the same as before. |
 | fixed | [Pagination](https://tweensmith.com/docs/components/pagination) | In a right-to-left page the arrows and the … jumps point the way they go, and ArrowRight goes to the previous page. |
+| fixed | [Password Field](https://tweensmith.com/docs/components/password-field) | A rule already met by the value at first render has its tick written visible in a server's HTML and still while the page hydrates; a rule met later, as the person types, still ticks in. |
 | fixed | [Password Field](https://tweensmith.com/docs/components/password-field) | In right-to-left pages the strength meter fills from the start side, and on phones the show button keeps its room at the end of the box (both were set by the left and right sides). |
 | fixed | [Popover](https://tweensmith.com/docs/components/popover) | Opening a popover no longer logs React's "unique key" warning in a Next.js development server. The panel carried a second key that did nothing; it opens and closes as before. |
 | fixed | [Popover](https://tweensmith.com/docs/components/popover) | An element given as `trigger` from a server component is kept. Next.js's development server hands such an element over in a form the popover did not recognise, and the page failed to hydrate. A trigger given from a client component behaves as before. |
@@ -9910,6 +9985,7 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | fixed | [Switch](https://tweensmith.com/docs/components/switch) | Right to left: the switch is mirrored, so off sits at the right and the thumb travels left to on, instead of running past the end of the track. |
 | fixed | [Tabs](https://tweensmith.com/docs/components/tabs) | The record's example compiles under strict TypeScript: it keeps the id as `setSection(String(id))`, since a tab id may be a number. The component did not change. |
 | fixed | [Tag Input](https://tweensmith.com/docs/components/tag-input) | Typing with an input method (Japanese, Chinese, Korean): the Enter that confirms a conversion no longer adds the half-typed text as a tag, and the arrows and Escape no longer act mid-conversion. In right-to-left pages the tags' padding, their remove buttons' margins and the n/max count follow the reading direction (they were set by the left and right sides). |
+| fixed | [Text](https://tweensmith.com/docs/components/text) | Fluid hero, display and h1 no longer fall to the surrounding text's size in a browser that refuses atan2() of a container length against a pixel length. Such a browser now steps, in whole pixels, from the step below at 390px of container to the kind's own at 768px, in sixteen even steps before rounding; a browser without container units takes the kind's own size. Where the smooth travel worked it is unchanged. |
 | fixed | [Text Field](https://tweensmith.com/docs/components/text-field) | `defaultValue={null}` no longer crashes the field: it is the empty field. A number as `defaultValue` is read as text, so the character counter counts it, the label floats above it, and a form reset reports it to `onChange` as text. |
 | fixed | [Text Field](https://tweensmith.com/docs/components/text-field) | The character counter sits at the end of the message line in right-to-left pages too (it was pinned to the right). |
 | fixed | [Textarea](https://tweensmith.com/docs/components/textarea) | In right-to-left pages the check mark sits at the end of the box with room kept for it there, and the character counter sits at the end of the message line (both were pinned to the right). |
@@ -9919,11 +9995,16 @@ Most take the block under [Cursor](#cursor) in their MCP settings.
 | fixed | [Tooltip](https://tweensmith.com/docs/components/tooltip) | In a right-to-left page the keycaps' small pull toward the bubble's edge is on their outer side, the left. |
 | accessibility | Several components | Placeholder text is drawn in the second ink at full strength (it was 75% of it), so it stands at least 4.5 to 1 against the field in every preset and both modes. In [Combobox](https://tweensmith.com/docs/components/combobox), [Hex Field](https://tweensmith.com/docs/components/hex-field), [Password Field](https://tweensmith.com/docs/components/password-field), [Tag Input](https://tweensmith.com/docs/components/tag-input), [Text Field](https://tweensmith.com/docs/components/text-field) and [Textarea](https://tweensmith.com/docs/components/textarea). |
 | accessibility | [Avatar Group](https://tweensmith.com/docs/components/avatar-group) | The gallery demo's people search ignores Enter and the arrows while an input method is composing. |
+| accessibility | [Date Picker](https://tweensmith.com/docs/components/date-picker) | Today's day button carries `aria-current="date"`, so a screen reader that reports the current date says so as well as reading "today" in the name. Nothing you see changed. |
 | accessibility | [Icon Toolbar](https://tweensmith.com/docs/components/icon-toolbar) | In right to left the arrow keys follow the direction they point: ArrowLeft moves to the next button and ArrowRight to the previous one. |
 | accessibility | [Liquid Tabs](https://tweensmith.com/docs/components/liquid-tabs) | In right to left the arrow keys follow the direction they point (ArrowLeft moves to the next tab), the panel slides in from the side the selection moved toward, and an overflowing rail scrolls the selected tab into view and fades the right edges. |
+| accessibility | [Segmented Control](https://tweensmith.com/docs/components/segmented-control) | Every segment takes a 44px press on a touch screen or a narrow window. The 3px ring between the track's edge and the segments now counts as part of the segment it lines up with (it took no press before, so the segments' 38px was all there was), and outside `fill` a segment is at least 44px wide there, which mostly changes icon-only segments, 38px before. Nothing you see changed otherwise. |
+| accessibility | [Slider](https://tweensmith.com/docs/components/slider) | The part of the track the value has not filled is drawn in ink at 48% (40% in dark mode), as Switch's off track is, so the track stands at 3:1 or more against the page in every preset; it was the second surface, which some presets drew close to the page. `--ts-slider-track-fill` still overrides it. |
 | accessibility | [Switch](https://tweensmith.com/docs/components/switch) | The off track is stronger: 48% of the ink in light mode and 40% in dark (it was 16%), so an off switch stands at least 3 to 1 against its surface in every preset. Its hover tone follows (56% and 48%). On is unchanged. |
 | motion | [Accordion / FAQ](https://tweensmith.com/docs/components/accordion) | An opening or closing answer animates its height so the questions below move with it, and the topic indicator animates its width between chips (its height in the vertical layout); everything else moves by transform. |
 | motion | [Button](https://tweensmith.com/docs/components/button) | The loading morph shrinks from the button's own width instead of dropping to a sliver first, and coming back from the tick no longer overshoots and pushes what is beside it. |
 | motion | [Liquid Tabs](https://tweensmith.com/docs/components/liquid-tabs) | The pill animates the position and width of its SVG shapes between tabs, because scaling them would distort the rounded caps; the panel moves by transform. |
+| motion | [Number Ticker](https://tweensmith.com/docs/components/number-ticker) | A digit's wheel asks the browser for a layer of its own (`will-change: transform`) only while it turns, and gives it back when it comes to rest; it held one for as long as it was on the page. A page with many resting tickers keeps less memory. The turn itself is unchanged. |
 | motion | [Number Ticker](https://tweensmith.com/docs/components/number-ticker) | A digit or separator slot animates its width as it arrives or leaves, so the text around the number moves with it; the digits themselves roll by transform. |
+| motion | [Segmented Control](https://tweensmith.com/docs/components/segmented-control) | The thumb asks the browser for a layer of its own (`will-change: transform`) only while it moves, and gives it back 300ms after its last frame; it held one for as long as the control was on the page. The thumb's movement is unchanged. |
 | motion | [Toast Stack](https://tweensmith.com/docs/components/toast-stack) | A toast animates its height when the stack fans open or closes, so the toasts around it move with it; everything else moves by transform. |

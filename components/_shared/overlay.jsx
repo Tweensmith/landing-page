@@ -129,7 +129,7 @@ export function Layer({ portal = true, anchor, owner, z = 130, tabOut, children 
   // the anchor scrolled out of a scrolling ancestor: hide rather than float over unrelated content
   useEffect(() => {
     if (!state) return;
-    const el = elOf(anchor) ?? elOf(owner);   // a point anchor (Context Menu) follows its owner area
+    const el = elOf(anchor) ?? elOf(owner);   // a point anchor (a menu opened where the pointer was) follows its owner area
     if (!el) return;
     const clip = clippers(el);
     if (!clip.length) return;

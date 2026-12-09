@@ -5,6 +5,7 @@ import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeFileSync } from "node:fs";
 import { headersFile } from "./scripts/deploy-headers.mjs";
+import { minifyStyles, proComponentFile } from "./scripts/minify-styles.mjs";
 import { links } from "./src/links.js";
 import { SPECIMEN_SLUGS, STATE_SLUGS, CATEGORY_ROWS, DOCS_MAP, DOCS_OTHER, PRO_IN_USE } from "./src/lists.js";
 
@@ -310,7 +311,7 @@ export default defineConfig({
   // Whether the docs are served beside this build of the page (src/links.js): in the kit the deploy puts them there, and
   // in the public copy they are when it was exported with them (PREVIEW_HEADERS below).
   define: { __DOCS_BESIDE__: JSON.stringify(existsSync(resolve(kit, "docs/generated/site.json")) || existsSync(PREVIEW_HEADERS)) },
-  plugins: [prebuiltPro(), react(), checkLists(), catalogue(), freeSet(), brandIcon(), share(), starCount(), deployFiles()],
+  plugins: [prebuiltPro(), react(), checkLists(), catalogue(), freeSet(), brandIcon(), share(), starCount(), deployFiles(), minifyStyles({ only: proComponentFile(kit), expect: !existsSync(resolve(kit, "pro/index.json")) })],
   server: { fs: { allow: [kit] } },
   // The kit's Select and Tooltip sit on Base UI and are loaded lazily, so the dev server would only find the package
   // when one is first shown, re-bundle, and leave the open page asking for a stale file. Bundle it at start instead.

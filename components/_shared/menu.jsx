@@ -27,6 +27,8 @@ export const MENU_CSS = `
 .ts-menu__sep{height:1px;margin:5px 6px;background:var(--ts-line)}
 .ts-menu__label{padding:8px 10px 4px;font-family:var(--ts-font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ts-ink2)}
 .ts-menu__safe{position:fixed;inset:0;z-index:129;pointer-events:none;width:100vw;height:100vh}
+/* a finger's rows: 44px tall on a touch screen or a narrow window, wherever the menu is used */
+@media (max-width:640px),(pointer:coarse){.ts-menu__item{height:44px;font-size:15px}}
 `;
 registerStyles("ts-menu", MENU_CSS);
 

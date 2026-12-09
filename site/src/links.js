@@ -11,39 +11,55 @@
 // addresses start at the root. They are on only in a build made beside the docs, which the kit is and the public copy
 // of this page is not (vite.config.js, __DOCS_BESIDE__): that copy is served alone, where /docs/ has nothing.
 //
-// Off: the repository is not public, the install command needs the runtime package on npm, and the MCP setup needs
-// its package on npm.
+// The repository, the install command and the MCP server went on for the open-source release on 10 December 2026,
+// once @tweensmith/runtime and @tweensmith/mcp were on npm. Each value is the one in the kit's release.config.json and
+// the docs (Install, MCP server), so the page and the docs give the same command.
+//
+// While developing, the page's own server has nothing under /docs/ and would answer with the page itself. If the docs
+// run on a dev server of their own, set VITE_DOCS_DEV to its address (no trailing slash) in a .env.development.local
+// beside this page, which git leaves out; the docs links then go there, to pages that sit at its root. Without it they
+// go where a built page sends them. Only the dev server reads that file, so a built page is unchanged.
 const docsBeside = typeof __DOCS_BESIDE__ !== "undefined" && __DOCS_BESIDE__;
+const DEV_DOCS = (import.meta.env?.DEV && import.meta.env.VITE_DOCS_DEV) || null;
+const DOCS = DEV_DOCS ?? (docsBeside ? "/docs" : "https://tweensmith.com/docs");
+const MCP_ARGS = ["-y", "@tweensmith/mcp@latest"];
+const MCP_RUN = ["npx", ...MCP_ARGS].join(" ");
 
 export const links = {
   repo: {
-    live: false, href: null,
-    slug: null,   // "owner/name" once the repository is public: the star count in the top bar and the hero is then read live from GitHub
+    live: true, href: "https://github.com/Tweensmith/tweensmith",
+    slug: "Tweensmith/tweensmith",   // the star count in the top bar and the hero is asked of GitHub when the page is built
     label: "GitHub repository", short: "GitHub",
     what: "The free components as open source: source, tokens, guidelines and the checker.",
     pending: "The repository is not public yet.",
   },
   install: {
-    live: false, href: null, command: null,
+    live: true, href: `${DOCS}/start/install/`, command: "npx shadcn@latest add https://tweensmith.com/r/{slug}.json",
     label: "Install a component", short: "Install",
     what: "One command puts a free component's source in your project.",
     pending: "The install command is published with the repository.",
   },
   docs: {
-    live: docsBeside, href: "/docs/",   // where the docs are served; a page of theirs also ends in a slash (docsPage)
+    live: docsBeside, href: `${DOCS}/`,   // where the docs are served; a page of theirs also ends in a slash (docsPage)
     label: "Documentation", short: "Docs",
     what: "A page per component: props, states, keyboard, motion.",
     pending: "The docs are published with tweensmith.com.",
   },
   mcp: {
-    live: false, href: null,
-    config: null,   // the snippet a person pastes into their agent's MCP settings, once the server is published
+    live: true, href: `${DOCS}/agents/mcp/`,
+    config: JSON.stringify({ mcpServers: { tweensmith: { command: "npx", args: MCP_ARGS } } }, null, 2),   // for clients that take a settings block
+    // the command that adds it, per tool in src/tools.js; Cursor takes a settings file, so it leads to its heading on the docs' MCP page
+    setup: {
+      "claude-code": `claude mcp add tweensmith -- ${MCP_RUN}`,
+      codex: `codex mcp add tweensmith -- ${MCP_RUN}`,
+      opencode: `opencode mcp add tweensmith -- ${MCP_RUN}`,
+    },
     label: "Brief: the MCP server", short: "Brief MCP",
     what: "The free part of Brief, the agent kit: a local server your agent asks for components, ranges and recipes.",
     pending: "It runs locally from the kit today; setup instructions arrive with the repository.",
   },
   llms: {
-    live: docsBeside, href: "/llms.txt",
+    live: docsBeside, href: DEV_DOCS ? `${DEV_DOCS}/llms.txt` : "/llms.txt",
     label: "Brief: llms.txt", short: "llms.txt",
     what: "A map of the docs as plain text, which an agent can read without a server.",
     pending: "Published with the docs.",

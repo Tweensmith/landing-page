@@ -8,16 +8,16 @@ A Tweensmith component is source you own: one folder per component, and one shar
 Set up Tweensmith in this project. It is a library of React components that live in the project as source.
 
 1. Read https://tweensmith.com/docs/start/install.md and https://tweensmith.com/docs/start/theme.md.
-2. Clone https://github.com/Tweensmith/tweensmith into a folder that will stay, outside this project, and run npm install in it. Its MCP server runs from there. Tell me the path.
-3. Connect that server to the client you run in, for this user, under the name tweensmith: the command is node, with the full path to mcp/server.mjs. If it only answers after a restart, say so, and until then read guidelines.md at the top of that folder, and each component's meta.json.
-4. If your client loads skills from a folder, copy skills/tweensmith into it.
+2. Connect the Tweensmith MCP server to the client you run in, for this user, under the name tweensmith: the command is npx -y @tweensmith/mcp@latest. It needs Node 20 or newer.
+3. In a temporary folder, run npm pack @tweensmith/mcp@latest and unpack the file it makes. The folder in it, named package, holds every free component. If the server only answers after a restart, say so, and until then read guidelines.md there, and each component's meta.json.
+4. If your client loads skills from a folder, download https://tweensmith.com/docs/SKILL.md into it as tweensmith/SKILL.md. Save the file itself, not a summary of it.
 5. This project needs React 18 or 19 and motion. Install only what is missing.
-6. Copy components/_shared and components/button, with their .d.ts files, into src/components if there is a src folder, else into components. Put the folder's LICENSE in _shared. Leave the files as they are. If either name is taken there, stop and ask me.
+6. From the unpacked package, copy components/_shared and components/button, with their .d.ts files and without meta.json, into src/components if there is a src folder, else into components. Put the package's LICENSE and release.json in _shared. Leave the files as they are. If either name is taken there, stop and ask me.
 7. Put one Theme with `page` around the whole app, with the mode the app is in now, light or dark. If it follows the system, use light and tell me. In the Next.js App Router it is the body of the root layout: <Theme as="body" page>. Around it goes <MotionConfig reducedMotion="user"> from motion/react.
 8. The Theme is now the page. A new Next.js project's app/globals.css can stay as it came. In any other stylesheet, take out what would limit or paint around it: a width, border, margin or background on html, body or the root element, such as a starter's index.css has. Keep the layout by moving those rules to an element inside the Theme. Delete prefers-color-scheme rules and set color-scheme to the Theme's mode. Inside the Theme, colours become var(--ts-ink), var(--ts-ink2) and the rest; outside it those variables are not set. Leave no rule on bare elements that would reach into a component.
 9. Add one Button where I can see it and run the app. At 1440px wide, the Theme's colour reaches all four edges and all text, code and links are readable, with the system in light and in dark. If you cannot see a browser, build it and tell me you have not looked.
 
-Tell me what you changed and what I have to do myself. From here on, ask the tweensmith server for a component before you write one. To add it, copy its folder from the clone with its .d.ts file, and whatever it imports that is not here yet, then install the packages its install line names. Take the component from a snippet, not the Theme around it.
+Tell me what you changed and what I have to do myself. From here on, ask the tweensmith server for a component before you write one. To add it, unpack @tweensmith/mcp again at the version in _shared/release.json, so that all files are from one version. Copy the component's folder the same way, and whatever it imports that is not here yet, then install what is missing of the packages its install line names. Do not type its source out. If that version does not hold the component, ask me: the files here have to be updated with it. Take the component from a snippet, not the Theme around it.
 ```
 
 ## What your project needs
@@ -34,16 +34,23 @@ There are three ways. The first two give you the same files. The registry's impo
 
 ### With your coding agent
 
-Connect the [MCP server](/docs/agents/mcp) and ask for a component by what it does. `get_component` returns its source and every file it imports, with their TypeScript declarations. They go in the folders below.
+Connect the [MCP server](/docs/agents/mcp) and ask for a component by what it does. `get_component` returns its source and every file it imports, with their TypeScript declarations. They go in the folders below: an agent copies them out of the server's package, as under By hand.
 
 ### By hand
 
-Copy two folders from [the repository](https://github.com/Tweensmith/tweensmith), side by side, into `components`, inside `src` if the project has a `src` folder:
+Unpack the server's package in a temporary folder, or take the files from [the repository](https://github.com/Tweensmith/tweensmith):
+
+```bash
+npm pack @tweensmith/mcp@latest
+tar -xzf tweensmith-mcp-*.tgz
+```
+
+Copy two folders from `package/components/`, side by side, into `components`, inside `src` if the project has a `src` folder:
 
 - `components/<slug>/`, the component
 - `components/_shared/`, once and whole
 
-A component can be built from others, and you need those folders too. **Files** on its page lists every file it takes, and [Composition](/docs/foundations/composition) lists which components bring others. Each folder has its own TypeScript declarations, so a TypeScript project needs no other setting. A folder's `meta.json`, and its `demo.jsx` if it has one, are for these docs and the MCP server: an app needs neither. Put `LICENSE`, from the top of the repository, in `_shared`: the licence asks for its text to stay with the code.
+A component can be built from others, and you need those folders too. **Files** on its page lists every file it takes, and [Composition](/docs/foundations/composition) lists which components bring others. Each folder has its own TypeScript declarations, so a TypeScript project needs no other setting. A folder's `meta.json`, and its `demo.jsx` if it has one, are for these docs and the MCP server: an app needs neither. Put `LICENSE` and `release.json`, from the top of the package, in `_shared`: the licence asks for its text to stay with the code, and `release.json` records the version. Take the next component from that same version, with the version in place of `latest`. To move to a newer one, take `_shared` and the components you have from it together.
 
 ### From the registry
 

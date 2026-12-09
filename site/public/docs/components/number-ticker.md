@@ -114,6 +114,8 @@ The rolling digits are hidden from screen readers; a visually hidden copy reads 
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), motion: A digit's wheel asks the browser for a layer of its own (`will-change: transform`) only while it turns, and gives it back when it comes to rest; it held one for as long as it was on the page. A page with many resting tickers keeps less memory. The turn itself is unchanged.
+- 0.1.0 (2026-12-02), fixed: Under React's StrictMode in development, a number that grew by a digit left its new leading digits blank. They now roll in as they do in a production build.
 - 0.1.0 (2026-11-28), changed: The number carries data-loading while loading and data-empty when it has no value, its promised names are listed in a styling field, and the words read to screen readers ("loading", and the label before the value) can come from a Phrasebook.
 - 0.1.0 (2026-11-28), fixed: In a right-to-left page the digits keep their left-to-right order, and the up/down arrow sits at the end the space is kept for, not over the digits.
 - 0.1.0 (2026-11-25), fixed: In the sample, the row of buttons keeps each label on one line on phones 360px wide and up; narrower than that, the row wraps as a whole.

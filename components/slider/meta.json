@@ -106,7 +106,7 @@
     ],
     "variables": [
       { "name": "slider-track-thickness", "default": "3px, 4px or 6px by size", "does": "The track's thickness" },
-      { "name": "slider-track-fill", "default": "surface2", "does": "The track's colour where the value has not filled it" },
+      { "name": "slider-track-fill", "default": "ink at 48% (40% in dark mode)", "does": "The track's colour where the value has not filled it" },
       { "name": "slider-value-fill", "default": "accent (with an error: danger)", "does": "The filled part of the track and the ticks it has passed" },
       { "name": "slider-radius", "default": "fully round", "does": "The track's corners" },
       { "name": "slider-thumb-size", "default": "18px, 22px or 26px by size (on touch 24px, 28px or 32px); its target stays 44px or more", "does": "The thumb's width and height" },

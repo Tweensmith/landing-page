@@ -137,6 +137,7 @@ A dialog with aria-modal, named by `title` (by `triggerLabel` when there is no t
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), fixed: A dialog taller than the screen stays on it and scrolls only between its title and its buttons, which stay in view. On a phone it used to grow past the screen (964px tall on a 560px one) and could not be scrolled at all; on a wider screen the title and buttons scrolled away with the content. What you pass as children now sits in a `.ts-modal__body` element, with room around it (6px above and below, 10px at the sides) so a field's focus ring is not cut. A dialog that fits looks exactly as before.
 - 0.1.0 (2026-12-01), fixed: The record types `confirmVariant` as Button's five variants (primary, secondary, ghost, danger, danger-quiet) where it said any string, so a misspelt variant is caught by TypeScript. The component did not change.
 - 0.1.0 (2026-11-30), changed: The invite form the gallery shows inside the dialog moved out of the component into a file of its own, which an install does not include. The component no longer imports Text Field, so installing Modal no longer brings it along; Button stays, for the dialog's own confirm button. With `demo` and no sample file the dialog shows the props it was given. The dialog itself and the gallery's sample are unchanged.
 - 0.1.0 (2026-11-30), changed: The record types a ref given as `returnFocusTo` as `RefObject<HTMLElement | null>`, which is what `useRef<HTMLButtonElement>(null)` gives under React 19's types; a plain ref was refused before. Nothing in the component changed.

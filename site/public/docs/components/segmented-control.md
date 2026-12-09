@@ -121,6 +121,8 @@ A radiogroup named by `label` (or `aria-label`); each segment is a radio named b
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), motion: The thumb asks the browser for a layer of its own (`will-change: transform`) only while it moves, and gives it back 300ms after its last frame; it held one for as long as the control was on the page. The thumb's movement is unchanged.
+- 0.1.0 (2026-12-04), accessibility: Every segment takes a 44px press on a touch screen or a narrow window. The 3px ring between the track's edge and the segments now counts as part of the segment it lines up with (it took no press before, so the segments' 38px was all there was), and outside `fill` a segment is at least 44px wide there, which mostly changes icon-only segments, 38px before. Nothing you see changed otherwise.
 - 0.1.0 (2026-12-01), fixed: The record's example compiles under strict TypeScript: it keeps the value as `setView(String(v))`, since an option's value may be a number. The component did not change.
 - 0.1.0 (2026-11-30), changed: The record types `onChange`'s event as what it is: the browser's own pointer event for a click or a drag, React's for an arrow key or a choice made through a screen reader, and null on a form reset. It was typed as the browser's plain Event. Nothing in the component changed.
 - 0.1.0 (2026-11-30), changed: The sample (`demo`) draws its controls through the exported component, as Swatch's sample now does. Swatch's sample failed on React 18 for calling the component the other way; no fault was seen here, and nothing on screen changes.

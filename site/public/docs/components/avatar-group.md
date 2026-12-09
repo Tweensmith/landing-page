@@ -112,6 +112,8 @@ With `people`, a group named by `label` (default: the names shown and the overfl
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), changed: The record types the click event of a person's `onClick`, `onSelect` and `onOverflowClick` as React's own, `React.MouseEvent<HTMLButtonElement>`, and says that a face with `href` is a link whose click it then is. It was typed with the browser's event. Nothing in the component changed.
 - 0.1.0 (2026-11-28), changed: Writes data-open while the stack is fanned out and data-disabled while disabled, for selectors; the record lists what it promises for restyling. A `labels` prop and the Theme's Phrasebook give the stack's words, and names are joined in the locale's way. A face with `href` is drawn with `linkAs`, or the Theme's link setting. A person's data-… and aria-… keys reach its face.
 - 0.1.0 (2026-11-28), fixed: Right to left: the stack runs from the right, the faces fan out to the left, the presence dot and the chip's number sit on the mirrored side.

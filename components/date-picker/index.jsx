@@ -584,6 +584,7 @@ const Calendar = forwardRef(function Calendar({ mode, months, weekStartsOn, disa
                                 disabled={off || inert}
                                 aria-label={dayName(d, isStart, isEnd)}
                                 aria-pressed={isStart || (isEnd && !!end)}
+                                aria-current={same(d, today) ? "date" : undefined}
                                 onClick={() => { kbd.current = false; pick(d); }}
                                 onMouseEnter={() => !single && !locked && start && !end && setHover(d)}
                                 onFocus={() => setFocus(d)}

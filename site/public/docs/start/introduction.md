@@ -25,7 +25,7 @@ A component arrives as source in your project. You can read it, fix it and ship 
 Code copied into a project has one real cost: a fix made somewhere else does not reach it by itself. This is how a Tweensmith component stays current.
 
 - **You can see what moved.** Changes are recorded by version in the [changelog](/docs/changelog) and on the component's own page. An entry says what kind of change it is, and motion and accessibility are kinds of their own.
-- **Your agent can do the update.** Update the kit's folder, then ask your agent to call `get_component` and compare the source, and the shared files it imports, with your copy. What it changes is a diff you review.
+- **Your agent can do the update.** If you copied the files, ask it to unpack the newest `@tweensmith/mcp` and compare its shared files and the components you have with your copies, together. What it changes is a diff you review.
 - **The registry sends the current file.** Add the item again to replace the component. The shared files come as a package, `@tweensmith/runtime`, which you update like any other.
 - **Most changes never touch the file.** Props, the Theme and the variables a component reads change how it looks. If a variable is renamed, the old name goes on working. [Customising](/docs/foundations/customising) has the places to make a change, in order.
 

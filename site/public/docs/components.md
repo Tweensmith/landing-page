@@ -102,7 +102,7 @@ A component here is a whole piece of UI: a label, a hint and an error line are p
 
 - [Card](/docs/components/card): The general surface: a titled card or panel for a block of anything (a settings section, an order summary, a sign-in panel, a feed).
 - [Separator](/docs/components/separator): A hairline rule between two groups of content, the same weight as the kit's card edges.
-- [Accordion / FAQ](/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+- [Accordion / FAQ](/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 - [Carousel](/docs/components/carousel): Flat slides in a row that you drag, flick, swipe sideways on a trackpad or step through with arrows, dots and keys.
 
 #### People

@@ -91,6 +91,7 @@ Decorative by default: role="none" and hidden from assistive technology. With `d
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), changed: The gallery's sample address uses the reserved `.example` ending (you@company.example) instead of a made-up domain that could be someone's real site. Only sample text changed.
 - 0.1.0 (2026-11-28), changed: The margins from `spacing` and the width and margins from `inset` are set by the stylesheet now, not written on the element, so a single class of your own can change them. It looks the same.
 - 0.1.0 (2026-11-25), changed: Font sizes are whole pixels now: each half-pixel size went up to the next pixel.
 - 0.1.0 (2026-11-22), added: First version of Separator.
@@ -98,5 +99,5 @@ Decorative by default: role="none" and hidden from assistive technology. With `d
 ## Related
 
 - [Card](/docs/components/card): The general surface: a titled card or panel for a block of anything (a settings section, an order summary, a sign-in panel, a feed).
-- [Accordion / FAQ](/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+- [Accordion / FAQ](/docs/components/accordion): A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 - [Carousel](/docs/components/carousel): Flat slides in a row that you drag, flick, swipe sideways on a trackpad or step through with arrows, dots and keys.

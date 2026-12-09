@@ -40,6 +40,7 @@ const P = {
   moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z",
   chevronUp: "M5 15l7-7 7 7",
   arrowLeft: "M20 12H5M11 6l-6 6 6 6",
+  arrowUp: "M12 20V5M6 11l6-6 6 6",
   home: "M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z",
   folder: "M3.5 6.5h6l2 2.5h9v10.5h-17z",
   inbox: "M4 13l2.5-8h11L20 13v6H4zM4 13h4.5l1 2.5h5l1-2.5H20",

@@ -105,6 +105,8 @@ A nav landmark named by `ariaLabel` ("Pagination" by default). Each page button 
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), fixed: On a server-rendered page opened on a phone, React no longer warns that the control size it drew first differs from the server's. The first drawing over server HTML now agrees with the server and the touch size follows at once; the sizes it ends at are the same as before.
 - 0.1.0 (2026-11-30), changed: The record types `onPageChange`'s event as React's own: the click on a control or the key press on the list. It was typed with the browser's events. Nothing in the component changed.
 - 0.1.0 (2026-11-28), changed: The root carries data-disabled and data-loading, its promised names are listed in a styling field, its words go through the Phrasebook (with one "Page {page} of {pages}" entry for the compact line, so word order can change), and a new `linkAs` prop draws the `getHref` links with a router's link.

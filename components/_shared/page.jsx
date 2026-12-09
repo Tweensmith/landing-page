@@ -39,7 +39,7 @@ registerStyles("ts-page", CSS);
 export const usePageStyles = () => useStyles("ts-page", CSS);
 
 /** Browser-window frame. The ref points at the scrolling element. */
-export const PageFrame = forwardRef(function PageFrame({ url = "northwind.app", width, height, children, label = "Demo page", onScroll }, ref) {
+export const PageFrame = forwardRef(function PageFrame({ url = "northwind.example", width, height, children, label = "Demo page", onScroll }, ref) {
   const sheetTag = usePageStyles();
   return (
     <>{sheetTag}<div className="ts-page" style={{ "--pg-w": width ? width + "px" : undefined, "--pg-h": height ? height + "px" : undefined }}>

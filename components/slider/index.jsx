@@ -26,7 +26,10 @@ const CSS = `
 .ts-slider{--sl-th:var(--ts-slider-track-thickness,4px);--sl-knob:var(--ts-slider-thumb-size,22px);--sl-area:28px;--sl-hit:max(44px,var(--sl-knob));
   --sl-bw:var(--ts-slider-thumb-border,2px);--sl-line:var(--ts-slider-thumb-line,var(--ts-accent));--sl-value:var(--ts-slider-value-fill,var(--ts-accent));
   --sl-mark:var(--ts-slider-mark-fill,color-mix(in srgb,var(--ts-ink) 50%,transparent));--sl-half:calc(var(--sl-knob) / 2);
-  box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%;max-width:420px;font-family:var(--ts-font);color:var(--ts-ink)}
+  box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%;max-width:420px;font-family:var(--ts-font);color:var(--ts-ink);
+  --sl-rail:color-mix(in srgb,var(--ts-ink) 48%,transparent)}
+/* the bare rail at 3:1 or more against the page, as Switch's off track: a little less ink in dark mode reaches it */
+@supports (color:light-dark(red,red)){.ts-slider{--sl-rail:light-dark(color-mix(in srgb,var(--ts-ink) 48%,transparent),color-mix(in srgb,var(--ts-ink) 40%,transparent))}}
 .ts-slider[data-size=sm]{--sl-th:var(--ts-slider-track-thickness,3px);--sl-knob:var(--ts-slider-thumb-size,18px);--sl-area:24px}
 .ts-slider[data-size=lg]{--sl-th:var(--ts-slider-track-thickness,6px);--sl-knob:var(--ts-slider-thumb-size,26px);--sl-area:32px}
 .ts-slider[data-invalid]{--sl-line:var(--ts-slider-thumb-line,var(--ts-danger));--sl-value:var(--ts-slider-value-fill,var(--ts-danger))}
@@ -39,7 +42,7 @@ const CSS = `
 .ts-slider__body{position:relative;display:flex;flex-direction:column}
 .ts-slider__track{position:relative;height:var(--sl-area);cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .ts-slider__rail{position:absolute;inset-inline:0;top:50%;height:var(--sl-th);margin-top:calc(var(--sl-th) / -2);overflow:hidden;
-  border-radius:var(--ts-slider-radius,99px);background:var(--ts-slider-track-fill,var(--ts-surface2))}
+  border-radius:var(--ts-slider-radius,99px);background:var(--ts-slider-track-fill,var(--sl-rail))}
 .ts-slider__fill{position:absolute;inset-block:0;inset-inline:var(--sl-half);background:var(--sl-value);transform-origin:left center}
 .ts-slider__fill:dir(rtl){transform-origin:right center}
 .ts-slider__cap{position:absolute;inset-block:0;width:calc(var(--sl-half) + 1px);background:var(--sl-value)}

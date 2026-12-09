@@ -127,6 +127,7 @@ Warning and danger banners are role="alert" and info and success banners role="s
 
 ## Changelog
 
+- 0.1.0 (2026-12-04), changed: The sample's addresses use the reserved `.example` ending (studio.example) instead of a made-up domain that could be someone's real site. Only sample text changed.
 - 0.1.0 (2026-12-01), fixed: The record's example compiles under strict TypeScript: its error state is `useState<Error | null>(null)`. The component did not change.
 - 0.1.0 (2026-11-30), changed: The record types the event of `onAction` and `onSecondary` as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what they always received. It was typed with the browser's event, which refused a handler written the usual React way in strict TypeScript. Nothing in the component changed.
 - 0.1.0 (2026-11-28), changed: The root carries data-empty when there is nothing to show, data-open while the banner shows, and data-disabled and data-loading while those props are on, for your own CSS to hook. The default words of the restore link and the × ("Show the banner again", "Dismiss") are kept in a table, so a Phrasebook given to <Theme> translates them; `restoreLabel` and `dismissLabel` still win. The title and the description read their sizes from the theme's type scale (h6 and small); with no scale set they look the same.

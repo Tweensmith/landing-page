@@ -2,7 +2,7 @@
 
 Free · Display, Containers · React (web) · since 0.1.0
 
-A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Tern, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
+A searchable FAQ accordion that takes your own questions (the sample content, behind `demo`, is the help centre of Northwind, a travel eSIM app: 13 questions in four topics, with numbered steps, a data-use table and a heads-up note).
 
 Each answer measures its content and springs its height open, the content rising in just after the height starts, while the questions below glide down; the plus retracts its arm into a minus (a path morph). In single mode the clicked question stays under the pointer while the one above closes, by compensating scroll every frame. Live search filters with FLIP, highlights matched words in questions and answers, opens answers that matched only in their body, and notes matches on hidden synonyms; the empty state suggests popular searches, points to matches in other topics and offers a support chat. Topic chips with rolling counts and a sliding indicator filter with motion (a scroll-snap rail on phones, a vertical list in the two-column layout). Every answer has a deep link (#faq-id), a copy-link button and a Was this helpful? control whose picked pill morphs into a thank-you. WAI-ARIA accordion: buttons in headings, aria-expanded, aria-controls, labelled regions, Up/Down/Home/End between questions, Down from search, / to search, Esc to clear. Plain, cards and two-column layouts; Expand all / Collapse all cascades in multiple mode.
 
@@ -133,6 +133,10 @@ A section named by `ariaLabel` (else the eyebrow or title); each question is a b
 
 ## Changelog
 
+- 0.1.0 (2026-12-03), changed: The sample help centre behind `demo` is Northwind's, the kit's one sample company, in place of a made-up travel eSIM brand, and its support chat names Linda; the questions and answers are otherwise the same.
+- 0.1.0 (2026-12-03), fixed: The header, search, topics, questions and help card are written visible in a server's HTML, so the questions read before any script runs, and stay still while the page hydrates; they rise in only when Accordion is drawn by the client after the page is up.
+- 0.1.0 (2026-12-03), fixed: A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them.
+- 0.1.0 (2026-12-03), fixed: A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it.
 - 0.1.0 (2026-11-30), fixed: On a server-rendered page opened on a phone, the accordion hydrates without an error. Its first drawing in the browser left out the search field's `/` key hint, which the server had sent, so React reported a mismatch and built the accordion again. The first drawing over server HTML now agrees with the server and the phone layout follows at once. A page built in the browser alone draws as before.
 - 0.1.0 (2026-11-30), fixed: With `mode="multiple"` and a parent that controls `value`, a change the parent refuses no longer sticks: the next press on that question asks again, and later requests no longer carry the refused question. Before, a refusal left that question dead to presses and keys until something else changed. Single mode and an accordion that keeps its own state behave as before.
 - 0.1.0 (2026-11-30), changed: The record types `onContact`'s event as React's own, `React.MouseEvent<HTMLAnchorElement>`, and says when it comes: only from the help card's link; the buttons call it with nothing. It was typed with the browser's event. Nothing in the component changed.

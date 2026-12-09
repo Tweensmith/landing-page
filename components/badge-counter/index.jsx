@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { flag, registerStyles, useStyles, usePhrases, useReducedMotion } from "../_shared/theme.jsx";
 import { Icon } from "../_shared/icons.jsx";
@@ -62,11 +62,19 @@ const sizePx = (size) => (typeof size === "number" ? size : SIZES[size] ?? SIZES
 
 const TONES = { danger: ["var(--ts-danger)", "var(--ts-bg)"], accent: ["var(--ts-accent)", "var(--ts-accent-ink)"], ink: ["var(--ts-ink)", "var(--ts-bg)"], success: ["var(--ts-success)", "var(--ts-bg)"] };
 
+// True on a server and in the render that hydrates a server's HTML, false in a page drawn by the client alone.
+const never = () => () => {};
+const no = () => false;
+const yes = () => true;
+
 /** Badge — the count bubble on its own, for placing on any relatively positioned element. */
 export function Badge({ count = 0, max = 99, kind = "count", tone = "danger", size = "md", pulse = true, showZero = false, placement = "top-end", overlap = "rect" }) {
   const sheetTag = useStyles("ts-badge-counter", CSS);
   const px = sizePx(size);
   const reduce = useReducedMotion();
+  // drawn by a server (or hydrating its HTML): a badge already showing is written at rest, so it reads before any
+  // script runs; one that appears later, and a count that changes, still move. Held from the first render.
+  const atRest = useRef(useSyncExternalStore(never, no, yes)).current;
   const prev = useRef(count);
   const [ping, setPing] = useState(0);
   useEffect(() => {
@@ -77,7 +85,7 @@ export function Badge({ count = 0, max = 99, kind = "count", tone = "danger", si
   const visible = count > 0 || showZero;
   const [bg, ink] = TONES[tone] ?? TONES.danger;
   return (
-    <>{sheetTag}<AnimatePresence>
+    <>{sheetTag}<AnimatePresence initial={!atRest}>
       {visible && (
         <motion.span
           key="b"

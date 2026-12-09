@@ -29,6 +29,14 @@ const W = 1240, H = 780;
 const load = { energy: () => import("./apps/Energy.jsx"), agent: () => import("./apps/Agent.jsx"), billing: () => import("./apps/Billing.jsx"), projects: () => import("./apps/Projects.jsx"), fitness: () => import("./apps/Fitness.jsx") };
 const APPS = Object.fromEntries(Object.entries(load).map(([k, f]) => [k, lazy(f)]));
 
+// Fitness's tab icon: the dumbbell from the owner's own Binectics dashboards (the Library item's mark), drawn the way the kit
+// draws its icons (owner, 2026-12-09: "Use a fitness icon here"). The kit's set has no dumbbell, and Liquid Tabs takes a drawn icon.
+const DUMBBELL = (
+  <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false" style={{ flexShrink: 0 }}>
+    <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+  </svg>
+);
+
 const SCREENS = [
   { id: "energy", label: "Home energy", short: "Energy", icon: "zap", nav: [["overview", "Overview", "home"], ["usage", "Usage", "chart"], ["devices", "Devices", "layers"], ["bills", "Bills", "doc"]], who: "Elm Cottage" },
   { id: "agent", label: "Agent desk", short: "Agents", icon: "sparkle", nav: [["inbox", "Inbox", "inbox"], ["agents", "Agents", "sparkle"], ["runs", "Runs", "zap"], ["reports", "Reports", "chart"]], who: "Fernhill Supply" },
@@ -37,7 +45,7 @@ const SCREENS = [
   // from the owner's own gym dashboard (owner, 2026-12-02: "make it the fifth one, call it Fitness"): its sidebar in three
   // groups. The first has no heading: the kit Sidebar measures its highlight in screen pixels, so in the scaled-down frame
   // it lands off the current row by the scale's share of the row's distance from the top (site/NOTES.md, kit asks)
-  { id: "fitness", label: "Fitness", short: "Fitness", icon: "heart", who: "Iron Lab", groups: [
+  { id: "fitness", label: "Fitness", short: "Fitness", icon: DUMBBELL, who: "Iron Lab", groups: [
     ["operate", null, [["overview", "Overview", "home"], ["members", "Members", "users", "1,284"], ["schedule", "Schedule", "calendar"], ["checkins", "Check-ins", "check", "412"], ["devices", "Devices", "phone"]]],
     ["money", "Money", [["payouts", "Payouts", "doc"], ["revenue", "Revenue", "chart"], ["plans", "Plans and pricing", "star"]]],
     ["manage", "Manage", [["locations", "Locations", "pin", "4"], ["staff", "Staff", "user"]]],

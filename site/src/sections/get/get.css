@@ -10,9 +10,10 @@
 /* the line */
 .gline { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; min-height: clamp(120px, 15vw, 196px); padding: clamp(22px, 3.2vw, 44px) clamp(20px, 3.4vw, 48px);
   border-radius: 26px; background: var(--ts-bg); color: var(--ts-ink); box-shadow: inset 0 0 0 1px var(--ts-line); }
-.gline__cmd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; margin: 0; min-width: 0; font-size: clamp(21px, 3.3vw, 46px); line-height: 1.25; font-weight: 500; letter-spacing: -.03em; }
-.gline__pre { color: var(--ts-ink2); white-space: pre; }
-.gline__slot { appearance: none; position: relative; display: inline-flex; margin: 0 -.3ch; padding: .06em .3ch; border: 0; border-radius: .3em; background: none; font: inherit; letter-spacing: inherit; color: var(--ts-ink);
+.gline__cmd { margin: 0; min-width: 0; font-size: clamp(21px, 3.3vw, 46px); line-height: 1.25; font-weight: 500; letter-spacing: -.03em; }
+.gline__pre { color: var(--ts-ink2); white-space: pre-wrap; }
+.gline__tail, .gline__post { white-space: nowrap; }
+.gline__slot { appearance: none; position: relative; display: inline-flex; vertical-align: baseline; margin: 0 -.3ch; padding: .06em .3ch; border: 0; border-radius: .3em; background: none; font: inherit; letter-spacing: inherit; color: var(--ts-ink);
   cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; transition: background-color .16s ease; }
 .gline__slot:hover { background: color-mix(in srgb, var(--ts-ink) 10%, transparent); }
 .gline__slot:focus-visible { outline: 2px solid var(--ts-focus, var(--ts-ink)); outline-offset: 2px; }
@@ -28,5 +29,7 @@ a.gline__other:focus-visible { outline: 2px solid var(--ts-focus, var(--ts-ink))
 
 @media (max-width: 640px) {
   .gline { flex-direction: column; align-items: flex-start; }
+  /* sized to the screen so the longest unbreakable piece (the address up to "/r/", or "segmented-control.json") fits at 320px */
+  .gline__cmd { font-size: clamp(17px, 5.4vw, 24px); }
   .gline__others { flex-direction: column; gap: 0; }
 }

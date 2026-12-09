@@ -26,6 +26,9 @@ const OTHERS = ["repo", "docs", "mcp", "llms"];
 const ITEMS = freeWeb.map((m) => ({ slug: m.slug, name: m.name })).sort((a, b) => a.name.localeCompare(b.name));
 const FIRST = "button";
 const SETTLE = motionTokens.springs.settle;
+// The command is longer than the card is wide on every screen, so it may break at its spaces and after a single "/"
+// in the address (never inside "https://"). The name and what follows it (".json") stay on one line.
+const breakable = (s) => s.split(/(?<=[^/]\/)(?=[^/])/).flatMap((part, n) => (n ? [<wbr key={n} />, part] : [part]));
 
 export function Line({ dest = links }) {
   const reduce = !!useReducedMotion();
@@ -57,7 +60,8 @@ export function Line({ dest = links }) {
           <p className="mono gline__cmd">
             {live ? (
               <>
-                <span className="gline__pre">{pre}</span>
+                <span className="gline__pre">{breakable(pre)}</span>
+                <span className="gline__tail">
                 {slot && (
                   <button type="button" className="gline__slot" onClick={next} aria-label={`${item.slug}. Press for the next component.`}>
                     <AnimatePresence mode="popLayout" initial={false}>
@@ -67,7 +71,8 @@ export function Line({ dest = links }) {
                     </AnimatePresence>
                   </button>
                 )}
-                {post ? <span className="gline__pre">{post}</span> : null}
+                {post ? <span className="gline__pre gline__post">{post}</span> : null}
+                </span>
               </>
             ) : <NotYet />}
           </p>

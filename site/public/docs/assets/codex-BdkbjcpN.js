@@ -1,0 +1,1 @@
+const e="# Codex\n\n```bash\ncodex mcp add tweensmith -- npx -y @tweensmith/mcp@latest\n```\n\nIt goes into `~/.codex/config.toml`, for every project. `codex mcp list` lists it, and `/mcp` in a Codex session shows its tools.\n";export{e as default};

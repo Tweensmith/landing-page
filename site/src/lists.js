@@ -54,4 +54,4 @@ export const DOCS_MAP = [
   ] },
 ];
 /** Docs pages linked to from elsewhere in the menu and the footer. */
-export const DOCS_OTHER = ["/agents", "/agents/mcp"];
+export const DOCS_OTHER = ["/agents", "/agents/mcp", ...["claude-code", "cursor", "codex", "opencode", "other"].map((t) => `/agents/mcp/${t}`)];

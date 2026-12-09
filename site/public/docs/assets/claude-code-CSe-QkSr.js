@@ -1,0 +1,1 @@
+const e="# Claude Code\n\n```bash\nclaude mcp add tweensmith -- npx -y @tweensmith/mcp@latest\n```\n\nIt is added for the folder you run this in. With `--scope user` after `add`, it is there in every project. `claude mcp list` says whether it is connected.\n";export{e as default};

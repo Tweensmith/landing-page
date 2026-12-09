@@ -203,14 +203,17 @@ function share() {
   return {
     name: "tweensmith-share",
     generateBundle() { this.emitFile({ type: "asset", fileName: "og.png", source: readFileSync(file) }); },
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
       if (!existsSync(file)) throw new Error("share: site/share/og.png is missing");
+      // each page's own address: the landing page at the root, the MCP page at /mcp/ (mcp/index.html)
+      const path = (ctx?.path ?? "/index.html").replace(/index\.html$/, "");
       const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "Tweensmith";
       const text = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
       const meta = (attrs) => ({ tag: "meta", attrs, injectTo: "head" });
       return [
         meta({ property: "og:type", content: "website" }), meta({ property: "og:site_name", content: "Tweensmith" }),
-        meta({ property: "og:url", content: origin + "/" }), meta({ property: "og:title", content: title }), meta({ property: "og:description", content: text }),
+        { tag: "link", attrs: { rel: "canonical", href: origin + path }, injectTo: "head" },
+        meta({ property: "og:url", content: origin + path }), meta({ property: "og:title", content: title }), meta({ property: "og:description", content: text }),
         meta({ property: "og:image", content: origin + "/og.png" }), meta({ property: "og:image:width", content: "1200" }), meta({ property: "og:image:height", content: "630" }),
         meta({ property: "og:image:alt", content: "Tweensmith: Make what your AI builds feel finished." }),
         meta({ name: "twitter:card", content: "summary_large_image" }),
@@ -291,11 +294,12 @@ function deployFiles() {
     name: "tweensmith-deploy-files",
     apply: "build",
     writeBundle(options, bundle) {
-      const html = bundle["index.html"]?.source;
+      const html = bundle["index.html"]?.source, mcp = bundle["mcp/index.html"]?.source;
       if (typeof html !== "string") throw new Error("deployFiles: no index.html in the build");
+      if (typeof mcp !== "string") throw new Error("deployFiles: no mcp/index.html in the build");
       const notFound = notFoundHtml(html);
       writeFileSync(resolve(options.dir, "404.html"), notFound);
-      let headers = headersFile([html, notFound]);
+      let headers = headersFile([html, notFound, mcp]);
       if (existsSync(PREVIEW_HEADERS)) {
         if (!headers.startsWith("/*\n")) throw new Error("deployFiles: no /* rule to add noindex to");
         headers = headers.replace("/*\n", "/*\n  X-Robots-Tag: noindex\n") + "\n" + readFileSync(PREVIEW_HEADERS, "utf8");
@@ -316,5 +320,8 @@ export default defineConfig({
   // The kit's Select and Tooltip sit on Base UI and are loaded lazily, so the dev server would only find the package
   // when one is first shown, re-bundle, and leave the open page asking for a stale file. Bundle it at start instead.
   optimizeDeps: { include: ["@base-ui/react/select", "@base-ui/react/tooltip"] },
-  build: { outDir: resolve(here, "dist"), emptyOutDir: true, target: "es2020", chunkSizeWarningLimit: 700 },
+  // Two documents: the landing page, and the MCP page at /mcp/ (owner, 2026-12-09), a real file there so a direct load of
+  // tweensmith.com/mcp is answered by Cloudflare Pages and Netlify alike, with no rewrite rule.
+  build: { outDir: resolve(here, "dist"), emptyOutDir: true, target: "es2020", chunkSizeWarningLimit: 700,
+    rollupOptions: { input: { main: resolve(here, "index.html"), mcp: resolve(here, "mcp/index.html") } } },
 });

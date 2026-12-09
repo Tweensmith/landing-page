@@ -22,9 +22,16 @@ import { Art } from "../../components/_shared/art.jsx";
  * own panel (Pricing, Looks, Bands, Panels, Instruments), which replaces the plain Pro link at the paid launch.
  * Recipes leads to the one recipe the docs record as free (docs/docs.config.json).
  */
+// The menu and the footer are on two pages: the landing page and the MCP page (/mcp, whose <html> carries
+// data-page="mcp"). On the MCP page a link to a part of the landing page leads back to it.
+export const away = typeof document !== "undefined" && !!document.documentElement.dataset.page;
+export const home = (href) => (away && href?.startsWith("#") ? `/${href}` : href);
+/** The MCP page's address: tweensmith.com/mcp (owner, 2026-12-09). */
+export const MCP_PAGE = "/mcp/";
+
 // A page of the docs site, by its path in the docs' own map (docs/generated/site.json).
-const inDocs = docsPage;
-const inRepo = (file) => (links.repo.live && links.repo.href ? `${links.repo.href.replace(/\/$/, "")}/blob/HEAD/${file}` : "#get");
+const inDocs = (path) => home(docsPage(path));
+const inRepo = (file) => (links.repo.live && links.repo.href ? `${links.repo.href.replace(/\/$/, "")}/blob/HEAD/${file}` : home("#get"));
 
 // Product: six categories and no component names (owner, 2026-11-23: "A lot of abstraction is needed for
 // Product to reduce the numbers of contents in it", then "Our Product need better structuring into categories
@@ -48,8 +55,8 @@ export const freeByFamily = FAMILIES.flatMap((f) => f.items.map((m) => m.slug));
 
 const AGENTS = [
   { icon: "sparkle", label: "Brief", description: "The agent kit: what is in it and how to prompt with it.", href: inDocs("/agents") },
-  { icon: "server", label: "MCP server", description: "A local server your agent asks for components, ranges and recipes.", href: inDocs("/agents/mcp") },
-  { icon: "doc", label: "llms.txt", description: "A map of the docs as plain text, with no server.", href: hrefFor("llms") },
+  { icon: "server", label: "MCP", description: "A local server your agent asks for components, ranges and recipes.", href: MCP_PAGE },
+  { icon: "doc", label: "llms.txt", description: "A map of the docs as plain text, with no server.", href: home(hrefFor("llms")) },
 ];
 // Docs, on the docs site's own map (lists.js; the build holds it against docs/generated/site.json).
 const DOCS = DOCS_MAP.map(({ heading, links: pages }) => ({ heading, links: pages.map(({ label, path }) => ({ label, href: inDocs(path) })) }));
@@ -69,7 +76,7 @@ export const menuItems = [
   { id: "open", label: "Open source" },
   // the Pro section's tag, small and still (owner, 2026-12-02: "Can the Pro text on the navbar be a smaller version of
   // the Pro badge?"); styles in sections/nav/nav.css, since the Pro section's own sheet loads only when it is near
-  { id: "pro", label: <span className="navpro"><span className="navpro__pin" aria-hidden /><span className="navpro__word">Pro</span></span>, href: "#pro" },
+  { id: "pro", label: <span className="navpro"><span className="navpro__pin" aria-hidden /><span className="navpro__word">Pro</span></span>, href: home("#pro") },
 ];
 
 /**
@@ -90,19 +97,19 @@ export function menuPanels(close) {
     product: {
       width: 600,
       // a category's row opens the free set on that category: its first component under the mark, the rest after it
-      columns: [{ links: FAMILIES.map((f) => ({ icon: f.icon, label: f.label, description: f.description, href: "#catalogue", onClick: () => showFree(f.items[0].slug) })) }],
-      featured: card("#specimens", "chrome", "Screens", "A whole screen, built from the free set."),
+      columns: [{ links: FAMILIES.map((f) => ({ icon: f.icon, label: f.label, description: f.description, href: home("#catalogue"), onClick: away ? undefined : () => showFree(f.items[0].slug) })) }],
+      featured: card(home("#specimens"), "chrome", "Screens", "A whole screen, built from the free set."),
     },
     agents: {
       width: 600,
       columns: [{ links: AGENTS }],
-      featured: card("#agent", "glacier", "What your agent receives", "Presets, states and tested ranges, as data."),
+      featured: card(home("#agent"), "glacier", "What your agent receives", "Presets, states and tested ranges, as data."),
     },
-    docs: { width: 560, columns: DOCS, footer: foot("#faq", "help", "Questions, answered on this page") },
+    docs: { width: 560, columns: DOCS, footer: foot(home("#faq"), "help", away ? "Questions, answered on the home page" : "Questions, answered on this page") },
     open: {
       width: 440,
       columns: [
-        { heading: "The release", links: [{ label: links.repo.label, href: hrefFor("repo") }, { label: "Where to get it", href: "#get" }] },
+        { heading: "The release", links: [{ label: links.repo.label, href: home(hrefFor("repo")) }, { label: "Where to get it", href: home("#get") }] },
         { heading: "In the repository", links: REPO },
       ],
     },
@@ -112,13 +119,13 @@ export function menuPanels(close) {
 /** The footer's columns, from the same lists. */
 export const footerColumns = [
   { id: "product", title: "Product", priority: 1, links: [
-    { label: "Live components", href: "#specimens" },
-    { label: "The free set", href: "#catalogue" },
-    { label: "Pro", href: "#pro" },
+    { label: "Live components", href: home("#specimens") },
+    { label: "The free set", href: home("#catalogue") },
+    { label: "Pro", href: home("#pro") },
   ] },
   { id: "agents", title: "Agents", priority: 2, links: [
     ...AGENTS.map(({ label, href }) => ({ label, href })),
-    { label: "What your agent receives", href: "#agent" },
+    { label: "What your agent receives", href: home("#agent") },
   ] },
   { id: "docs", title: "Docs", priority: 3, links: [
     ...DOCS[0].links, { label: "Motion", href: inDocs("/foundations/motion") }, { label: "Accessibility", href: inDocs("/foundations/accessibility") },
@@ -127,5 +134,5 @@ export const footerColumns = [
   // Until the repository is public these are names, not links: an <a> with no address (the kit's Footer passes `href`
   // as it is), styled as text in foot.css. They all went to "Get it" before, which says nothing about any of them
   // (owner, 2026-12-02, from the audit).
-  { id: "open", title: "Open source", priority: 4, links: [{ label: links.repo.label, href: hrefFor("repo") }, ...REPO].map((l) => (l.href === "#get" ? { label: l.label } : l)) },
+  { id: "open", title: "Open source", priority: 4, links: [{ label: links.repo.label, href: home(hrefFor("repo")) }, ...REPO].map((l) => (l.href === home("#get") ? { label: l.label } : l)) },
 ];

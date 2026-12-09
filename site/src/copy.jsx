@@ -101,6 +101,17 @@ export const sections = {
   },
 };
 
+// The MCP page, /mcp (owner, 2026-12-09: a dedicated page, organised like the MCP settings page the owner pointed to,
+// with a Beta tag beside its name). A heading, one sentence, one link to the docs, and a tile per agent tool.
+export const mcpPage = {
+  title: "MCP",
+  tag: "Beta",
+  line: "A local server your agent asks for Tweensmith's components, their tested ranges and recipes while it builds.",
+  docs: "Read the docs",
+  tools: "Set it up in your agent tool",
+  newTab: "(opens in a new tab)",
+};
+
 // The Pro section on the milestone 1 page (decision 18): it names Pro, says it is coming soon, and sells nothing.
 export const proSoon = {
   // Milestone 1 allows one line about Pro and sells nothing. Both tones are the owner's words (2026-12-01:

@@ -88,7 +88,12 @@ These are the docs of the free web components, version 0.1.0: 56 components in 6
 ## For agents
 
 - [Brief](https://tweensmith.com/docs/agents.md): The agent kit: the MCP server, llms.txt, AGENTS.md, the guidelines and the skill, and how to prompt for a recipe.
-- [MCP server](https://tweensmith.com/docs/agents/mcp.md): How to connect the local MCP server, its tools with their arguments, and the order an agent should call them in.
+- [MCP](https://tweensmith.com/docs/agents/mcp.md): How to connect the local MCP server to your agent tool, and what each of its tools answers.
+- [Claude Code](https://tweensmith.com/docs/agents/mcp/claude-code.md): How to connect the Tweensmith MCP server to Claude Code.
+- [Cursor](https://tweensmith.com/docs/agents/mcp/cursor.md): How to connect the Tweensmith MCP server to Cursor.
+- [Codex](https://tweensmith.com/docs/agents/mcp/codex.md): How to connect the Tweensmith MCP server to Codex.
+- [OpenCode](https://tweensmith.com/docs/agents/mcp/opencode.md): How to connect the Tweensmith MCP server to OpenCode.
+- [Other clients](https://tweensmith.com/docs/agents/mcp/other.md): How to connect the Tweensmith MCP server to other MCP clients.
 
 ## Optional
 

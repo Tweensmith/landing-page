@@ -3,9 +3,9 @@ import { Theme } from "../../../../components/_shared/theme.jsx";
 import { Icon } from "../../../../components/_shared/icons.jsx";
 import { Tabs } from "../../../../components/tabs/index.jsx";
 import { CopyButton } from "../../../../components/copy-button/index.jsx";
-import { links, docsPage } from "../../links.js";
+import { links } from "../../links.js";
 import { sections } from "../../copy.jsx";
-import { TOOLS } from "../../tools.js";
+import { TOOLS, toolPage } from "../../tools.js";
 import { NotYet } from "../get/dest.jsx";
 
 /*
@@ -13,14 +13,14 @@ import { NotYet } from "../get/dest.jsx";
  * by name. The tools' logos stay in the hero, the one place the owner allowed them.
  *
  * Once the MCP server is published (src/links.js, `mcp.live` and `mcp.setup`), a tool's panel is the command that adds
- * it, with a key that copies it. Until then it leads to that tool's heading on the docs' MCP page, and to "Not live
+ * it, with a key that copies it. Without a command it leads to that tool's own page in the docs, and to "Not live
  * yet" where the docs are not beside the page either.
  */
 function Line({ tool, dest }) {
   const command = dest.mcp.live ? dest.mcp.setup?.[tool.id] : null;
-  const page = docsPage("/agents/mcp");
+  const page = toolPage(tool.id);
   if (command) return <div className="bcon__line"><code className="mono bcon__cmd">{command}</code><CopyButton className="bcon__copy" value={command} showValue={false} /></div>;
-  if (page !== "#get") return <div className="bcon__line"><a className="bcon__go" href={`${page}#${tool.id}`}>{sections.brief.setUp(tool.name)}<Icon name="arrowRight" size={20} /></a></div>;
+  if (page !== "#get") return <div className="bcon__line"><a className="bcon__go" href={page}>{sections.brief.setUp(tool.name)}<Icon name="arrowRight" size={20} /></a></div>;
   return <div className="bcon__line"><NotYet /></div>;
 }
 

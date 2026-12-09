@@ -1,8 +1,26 @@
-# MCP server
+# MCP
 
-A local server your coding agent asks for components. It comes as one npm package, `@tweensmith/mcp`, with every free web component inside it, and needs Node 20 or newer. It answers from the same files these docs are generated from and makes no network requests of its own.
+Connect your coding agent to a local server that hands it every free component, from one npm package, `@tweensmith/mcp`, on Node 20 or newer.
 
-Here is one job an agent took, in the order given [below](#the-order-to-call-them-in), with what the server answered:
+## Connect it
+
+- [Claude Code](/docs/agents/mcp/claude-code)
+- [Cursor](/docs/agents/mcp/cursor)
+- [Codex](/docs/agents/mcp/codex)
+- [OpenCode](/docs/agents/mcp/opencode)
+- [Other clients](/docs/agents/mcp/other)
+
+### Offline
+
+`@latest` has npm look for a newer version each time the server starts. Without a connection that can take longer than a client waits. Once the server has run before, `--prefer-offline` in front of the package name starts it without a connection, and npm then stops looking for newer versions.
+
+### From a clone
+
+The server also runs from a clone of [the repository](https://github.com/Tweensmith/tweensmith). Run `npm install` in it, then give your client `node` as the command and the full path to `mcp/server.mjs`.
+
+## In use
+
+It answers from the same files these docs are generated from and makes no network requests of its own. Here is one job an agent took, with what the server answered:
 
 ```session
 ask: Let people choose a plan.
@@ -13,77 +31,6 @@ answer: 10 KB · 24 props, 5 states, presets Interests and Stacked, the source l
 call: get_component {"slug": "choice-cards"}
 answer: 90 KB · 5 files and their declarations: choice-cards/index.jsx, _shared/field.jsx, _shared/icons.jsx, _shared/theme.jsx, _shared/themes.js
 ```
-
-## Connect it
-
-### Claude Code
-
-```bash
-claude mcp add tweensmith -- npx -y @tweensmith/mcp@latest
-```
-
-It is added for the folder you run this in. With `--scope user` after `add`, it is there in every project. `claude mcp list` says whether it is connected.
-
-### Cursor
-
-Save this as `.cursor/mcp.json` in the project, or as `~/.cursor/mcp.json` for every project:
-
-```json
-{
-  "mcpServers": {
-    "tweensmith": {
-      "command": "npx",
-      "args": ["-y", "@tweensmith/mcp@latest"]
-    }
-  }
-}
-```
-
-A server in the project's file has to be approved before Cursor loads it. In a terminal, in the project, the first line approves it and the second lists its tools:
-
-```bash
-cursor-agent mcp enable tweensmith
-cursor-agent mcp list-tools tweensmith
-```
-
-### Codex
-
-```bash
-codex mcp add tweensmith -- npx -y @tweensmith/mcp@latest
-```
-
-It goes into `~/.codex/config.toml`, for every project.
-
-### OpenCode
-
-```bash
-opencode mcp add tweensmith -- npx -y @tweensmith/mcp@latest
-```
-
-It goes into OpenCode's own settings, for every project. `opencode mcp list` says whether it is connected.
-
-### Other clients
-
-Most take this block in their MCP settings:
-
-```json
-{
-  "mcpServers": {
-    "tweensmith": {
-      "command": "npx",
-      "args": ["-y", "@tweensmith/mcp@latest"]
-    }
-  }
-}
-```
-
-### Offline
-
-`@latest` has npm look for a newer version each time the server starts. Without a connection that can take longer than a client waits. Once the server has run before, `--prefer-offline` in front of the package name starts it without a connection, and npm then stops looking for newer versions.
-
-### From a clone
-
-The server also runs from a clone of [the repository](https://github.com/Tweensmith/tweensmith). Run `npm install` in it, then give your client `node` as the command and the full path to `mcp/server.mjs`.
 
 ## Tools
 

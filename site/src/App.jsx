@@ -13,6 +13,7 @@ import { GetIt } from "./sections/GetIt.jsx";
 import { Brief } from "./sections/Brief.jsx";
 import { Pro } from "./sections/Pro.jsx";
 import { Cursor } from "./lib/Cursor.jsx";
+import { Flat } from "./lib/Flat.jsx";
 
 // Below the fold, so out of the first chunk.
 const AgentData = lazy(() => import("./sections/AgentData.jsx").then((m) => ({ default: m.AgentData })));
@@ -25,18 +26,31 @@ const AgentData = lazy(() => import("./sections/AgentData.jsx").then((m) => ({ d
 // Pro components) and sections/Showpiece.jsx (Helix Carousel, a Pro component).
 
 const { Theme } = kitTheme;
-// Nothing on this page is raised (owner, 2026-11-22). The `porcelain` preset still switches the kit's raised
-// material on for Button and Switch, so the page switches it back off for everything inside it. Written to keep
-// working once the kit no longer has the material at all.
-const Material = kitTheme.MaterialContext;
-const FLAT = Object.freeze({ raised: false });
-const Flat = ({ children }) => (Material ? <Material.Provider value={FLAT}>{children}</Material.Provider> : children);
+// Nothing on this page is raised: lib/Flat.jsx.
+
+// Arriving with a section in the address (/#pro, /#catalogue: the MCP page's menu links here), the browser looks for it
+// before the page has drawn it and stays at the top. So once drawn, and again when the sections above have settled their
+// heights, the page goes to it; not if the visitor has started to scroll by then.
+function useHashOnArrival() {
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    let moved = false;
+    const stop = () => { moved = true; };
+    const go = () => { if (!moved) document.getElementById(id)?.scrollIntoView(); };
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+    events.forEach((e) => addEventListener(e, stop, { passive: true, once: true }));
+    const frame = requestAnimationFrame(go), later = setTimeout(go, 700);
+    return () => { cancelAnimationFrame(frame); clearTimeout(later); events.forEach((e) => removeEventListener(e, stop)); };
+  }, []);
+}
 
 export default function App() {
   const { mode, pref, choose } = useSiteMode();
   const tokens = useMemo(() => siteTokens(mode), [mode]);
   const showProv = useMemo(() => new URLSearchParams(location.search).has("prov"), []);
   useEffect(() => { document.documentElement.toggleAttribute("data-show-prov", showProv); }, [showProv]);
+  useHashOnArrival();
 
   return (
     <Theme preset={SITE_PRESET} mode={mode} buttonShape="pill" className="page" style={tokens}>

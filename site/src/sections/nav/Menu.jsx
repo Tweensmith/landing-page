@@ -4,7 +4,7 @@ import { motionTokens } from "virtual:catalogue";
 import { MegaMenu } from "../../../../components/mega-menu/index.jsx";
 import { TweensmithLogo } from "../../../../brand/motion/react/TweensmithLogo.jsx";
 import { GitHubKey } from "../../lib/GitHub.jsx";
-import { menuItems, menuPanels } from "../../menu.jsx";
+import { menuItems, menuPanels, away } from "../../menu.jsx";
 import "./nav.css";
 
 /*
@@ -59,7 +59,7 @@ export function MenuHeader() {
       {/* below 860px of its own width the logo, five items and GitHub no longer fit on one line: the kit's menu button takes over */}
       <MegaMenu className={cls} sticky={false} compactBelow={860} ariaLabel="Main" items={menuItems} panels={panels}
         open={open} onOpenChange={setOpen}
-        brand={<a className="top__logo" href="#top" aria-label="Tweensmith, top of page"><TweensmithLogo animation="settle" size={26} name label="" /></a>}
+        brand={<a className="top__logo" href={away ? "/" : "#top"} aria-label={away ? "Tweensmith, home" : "Tweensmith, top of page"}><TweensmithLogo animation="settle" size={26} name label="" /></a>}
         actions={<GitHubKey small />} />
     </div>
   );

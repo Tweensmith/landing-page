@@ -1,0 +1,1 @@
+const e="# OpenCode\n\n```bash\nopencode mcp add tweensmith -- npx -y @tweensmith/mcp@latest\n```\n\nIt goes into OpenCode's own settings, for every project. `opencode mcp list` says whether it is connected.\n";export{e as default};

@@ -1,0 +1,39 @@
+/* The MCP page (sections/mcp/McpPage.jsx). One column on the page's own measure: the name, a sentence, the docs link,
+   then the tiles. The tiles wear the hero's tile face and shadow (hero/hero.css), so the two read as one family; in dark
+   mode the face is the ground lifted by a few points, never a pale fill. */
+.mcp { --drop: 0 1px 2px rgb(20 20 24 / .08), 0 8px 18px -4px rgb(20 20 24 / .22); --drop-over: 0 2px 4px rgb(20 20 24 / .08), 0 14px 26px -5px rgb(20 20 24 / .3);
+  --face: var(--ts-surface); --face-over: color-mix(in oklab, var(--ts-surface) 94%, var(--ts-ink));
+  max-width: 920px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) var(--gutter) clamp(72px, 10vw, 128px); }
+html[data-mode="dark"] .mcp { --drop: inset 0 1px 0 rgb(255 255 255 / .09), 0 1px 2px rgb(0 0 0 / .6), 0 7px 15px -2px rgb(0 0 0 / .8), 0 14px 28px -4px rgb(0 0 0 / .55);
+  --drop-over: inset 0 1px 0 rgb(255 255 255 / .12), 0 2px 4px rgb(0 0 0 / .6), 0 12px 22px -2px rgb(0 0 0 / .9), 0 20px 36px -4px rgb(0 0 0 / .6);
+  --face: color-mix(in oklab, var(--ts-surface) 93%, var(--ts-ink)); --face-over: color-mix(in oklab, var(--ts-surface) 88%, var(--ts-ink)); }
+
+.mcp__head { display: grid; justify-items: start; gap: 0; margin-bottom: clamp(32px, 5vw, 48px); max-width: 640px; }
+.mcp__title { display: flex; align-items: center; gap: 14px; margin: 0; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -.03em; font-weight: 600; }
+.mcp__tag { letter-spacing: 0; translate: 0 2px; }
+.mcp__line { margin: 16px 0 0; max-width: 56ch; font-size: 16.5px; color: var(--ts-ink2); text-wrap: pretty; }
+/* 44px tall to press, its padding taken back by the margin so the line sits where it did */
+.mcp__docs { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 7px; margin-bottom: -11px; font-size: 15px; font-weight: 550; text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; transition: text-decoration-color .15s ease; }
+.mcp__docs:hover { text-decoration-color: currentColor; }
+.mcp__docs svg { flex: none; color: var(--ts-ink2); }
+
+/* Five tiles: one row at full width, three and two below 820px, two a row on a phone */
+.mcp__tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 560px) { .mcp__tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 820px) { .mcp__tools { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.mcp__tile { display: grid; place-items: center; align-content: center; gap: 14px; aspect-ratio: 1 / .86; min-height: 128px; padding: 18px 12px; border-radius: var(--ts-radius-lg);
+  text-decoration: none; color: var(--ts-ink); background: var(--face); box-shadow: var(--drop), inset 0 0 0 1px var(--ts-line);
+  transition: background-color .15s ease, box-shadow .2s ease, scale 90ms cubic-bezier(.2, .8, .2, 1); -webkit-tap-highlight-color: transparent; }
+.mcp__tile:hover { background: var(--face-over); box-shadow: var(--drop-over), inset 0 0 0 1px var(--ts-line); }
+.mcp__tile:active { scale: .98; }
+.mcp__mark { display: grid; place-items: center; height: 30px; color: var(--ts-ink); }
+.mcp__name { font-size: 14.5px; font-weight: 550; letter-spacing: -.01em; text-align: center; }
+@media (max-width: 559px) {
+  .mcp__tile { aspect-ratio: 1 / .74; min-height: 116px; }
+  /* the fifth tile, alone on its row, takes the row: as tall as the others */
+  .mcp__tools > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mcp__tools > li:last-child:nth-child(odd) .mcp__tile { aspect-ratio: auto; height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .mcp__tile { transition: background-color .15s ease, box-shadow .2s ease; } .mcp__tile:active { scale: none; } }

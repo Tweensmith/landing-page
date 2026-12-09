@@ -30,15 +30,17 @@ export function inlineScriptHashes(html) {
 /**
  * The whole `_headers` file.
  *
- * `htmls`: every built HTML page whose inline scripts the policy must allow (index.html and 404.html).
+ * `htmls`: every built HTML page whose inline scripts the policy must allow (index.html, 404.html and mcp/index.html).
  *
  * One form, the same whether the landing page is served alone (Netlify, or its own Pages project) or as one part of
  * tweensmith.com, merged with the docs' and the registry's parts by packaging's assembly (scripts/assemble-deploy.mjs;
  * the format agreed with packaging on 2026-11-28, under the plan the owner approved). So:
  * - the headers every page on the domain shares (HSTS, nosniff, frame, referrer, opener, permissions) are on `/*`,
  *   set by this part alone; the docs and the registry set none of them;
- * - the landing page's content security policy is on its own documents only, `/`, `/index.html` and `/404.html`, so
- *   it never reaches /docs/ or /r/, whose parts bring their own;
+ * - the landing page's content security policy is on its own documents only, `/`, `/index.html` and `/404.html`, and
+ *   the MCP page's, `/mcp/` and `/mcp/index.html` (the page is a folder's index, so it is served at /mcp/), and `/mcp`
+ *   for a host that answers that address with the page rather than a redirect; so it never reaches /docs/ or /r/,
+ *   whose parts bring their own;
  * - the year's cache is on `/assets/*` (the docs' files are under /docs/assets/, so it cannot reach them).
  * A not-found answer at some other address carries the shared headers but no policy; the page has no script but the
  * mode picker, and nothing it loads comes from elsewhere.
@@ -76,7 +78,7 @@ export function headersFile(htmls) {
   Cache-Control: public, max-age=31536000, immutable
 `;
   // No comment lines in the file itself: Netlify reads them, and Cloudflare's documentation does not promise to.
-  const policy = ["/", "/index.html", "/404.html"].map((path) => `${path}
+  const policy = ["/", "/index.html", "/404.html", "/mcp", "/mcp/", "/mcp/index.html"].map((path) => `${path}
   Content-Security-Policy: ${csp}
 `).join("\n");
   return `/*

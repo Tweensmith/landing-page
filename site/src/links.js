@@ -48,7 +48,7 @@ export const links = {
   mcp: {
     live: true, href: `${DOCS}/agents/mcp/`,
     config: JSON.stringify({ mcpServers: { tweensmith: { command: "npx", args: MCP_ARGS } } }, null, 2),   // for clients that take a settings block
-    // the command that adds it, per tool in src/tools.js; Cursor takes a settings file, so it leads to its heading on the docs' MCP page
+    // the command that adds it, per tool in src/tools.js; Cursor takes a settings file, so it leads to its own page in the docs (toolPage)
     setup: {
       "claude-code": `claude mcp add tweensmith -- ${MCP_RUN}`,
       codex: `codex mcp add tweensmith -- ${MCP_RUN}`,
